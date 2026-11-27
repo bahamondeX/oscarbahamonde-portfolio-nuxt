@@ -8,15 +8,15 @@
     "skills": [
       {
         "name": "LangGraph",
-        "icon": "/icons/ai.svg"
+        "icon": "/icons/langgraph.svg"
       },
       {
         "name": "LangChain",
-        "icon": "/icons/ai.svg"
+        "icon": "/icons/langchain.svg"
       },
       {
         "name": "MCP",
-        "icon": "/icons/ai.svg"
+        "icon": "/icons/modelcontextprotocol.svg"
       },
       {
         "name": "Amazon Bedrock",
@@ -25,6 +25,10 @@
       {
         "name": "AgentCore",
         "icon": "/icons/amazonwebservices.svg"
+      },
+      {
+        "name": "OpenAI",
+        "icon": "/icons/openai.svg"
       }
     ]
   },
@@ -53,15 +57,44 @@
       },
       {
         "name": "Prometheus",
-        "icon": "/icons/observability.svg"
+        "icon": "/icons/prometheus.svg"
+      }
+    ]
+  },
+  {
+    "id": "storage",
+    "title": {
+      "es": "Bases de datos y búsqueda",
+      "en": "Databases & retrieval"
+    },
+    "skills": [
+      {
+        "name": "DuckDB",
+        "icon": "/icons/duckdb.svg"
+      },
+      {
+        "name": "Milvus",
+        "icon": "/icons/milvus.svg"
+      },
+      {
+        "name": "Pinecone",
+        "icon": "/icons/data.svg"
+      },
+      {
+        "name": "PostgreSQL",
+        "icon": "/icons/postgresql.svg"
+      },
+      {
+        "name": "SQL",
+        "icon": "/icons/data.svg"
       }
     ]
   },
   {
     "id": "data",
     "title": {
-      "es": "Datos para IA",
-      "en": "Data for AI"
+      "es": "Plataformas de datos",
+      "en": "Data platforms"
     },
     "skills": [
       {
@@ -77,20 +110,20 @@
         "icon": "/icons/amazonwebservices.svg"
       },
       {
-        "name": "DuckDB",
-        "icon": "/icons/data.svg"
+        "name": "PySpark",
+        "icon": "/icons/apachespark.svg"
       },
       {
-        "name": "Milvus",
-        "icon": "/icons/milvus.svg"
+        "name": "AWS Glue",
+        "icon": "/icons/amazonwebservices.svg"
       }
     ]
   },
   {
     "id": "delivery",
     "title": {
-      "es": "Ingeniería y despliegue",
-      "en": "Engineering & delivery"
+      "es": "Aplicaciones y APIs",
+      "en": "Applications & APIs"
     },
     "skills": [
       {
@@ -106,12 +139,57 @@
         "icon": "/icons/typescript.svg"
       },
       {
+        "name": "Nuxt",
+        "icon": "/icons/nuxtjs.svg"
+      },
+      {
+        "name": "RabbitMQ",
+        "icon": "/icons/rabbitmq.svg"
+      },
+      {
+        "name": "Firebase",
+        "icon": "/icons/firebase.svg"
+      },
+      {
+        "name": "OAuth 2.0",
+        "icon": "/icons/ai.svg"
+      }
+    ]
+  },
+  {
+    "id": "cloud",
+    "title": {
+      "es": "Cloud e infraestructura",
+      "en": "Cloud & infrastructure"
+    },
+    "skills": [
+      {
+        "name": "Kubernetes",
+        "icon": "/icons/kubernetes.svg"
+      },
+      {
         "name": "Docker",
         "icon": "/icons/docker.svg"
       },
       {
-        "name": "Kubernetes",
-        "icon": "/icons/kubernetes.svg"
+        "name": "Linux",
+        "icon": "/icons/linux.svg"
+      },
+      {
+        "name": "GitHub",
+        "icon": "/icons/github.svg"
+      },
+      {
+        "name": "NGINX",
+        "icon": "/icons/nginx.svg"
+      },
+      {
+        "name": "Google Cloud (GCP)",
+        "icon": "/icons/googlecloud.svg"
+      },
+      {
+        "name": "AWS Lambda",
+        "icon": "/icons/amazonwebservices.svg"
       },
       {
         "name": "Terraform",
