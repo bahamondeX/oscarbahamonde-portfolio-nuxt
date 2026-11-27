@@ -82,7 +82,7 @@ export function useSectionMotion() {
       document.addEventListener('pointermove', pointer, { passive: true })
       document.addEventListener('pointerout', pointerOut, { passive: true })
     }
-    const aliases: Record<string, string> = { inicio: 'home', proyectos: 'projects', 'sobre-mi': 'bio', servicios: 'services', reservar: 'contact' }
+    const aliases: Record<string, string> = { inicio: 'home', proyectos: 'projects', 'sobre-mi': 'bio', servicios: 'contact', services: 'contact', reservar: 'contact' }
     const id = aliases[location.hash.slice(1)]
     if (id) document.getElementById(id)?.scrollIntoView()
   })

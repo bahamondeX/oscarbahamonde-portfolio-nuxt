@@ -50,7 +50,7 @@ export function validate(responses,target){
   check(key+' Twitter card/image',p.twitter['twitter:card']&&p.twitter['twitter:image'])
   check(key+' JSON-LD',p.jsonLdValid)
   if(['es','en'].includes(key)){
-   check(key+' Person and Service',p.schemaTypes.Person>=1&&p.schemaTypes.Service===9)
+   check(key+' Person without removed Service cards',p.schemaTypes.Person>=1&&!p.schemaTypes.Service)
    check(key+' SSR6 blogcards +9 sections',p.ssrBlogCards===6&&p.sections===9)
   }else check(key+' BlogPosting and BreadcrumbList',p.schemaTypes.BlogPosting>=1&&p.schemaTypes.BreadcrumbList>=1)
  }

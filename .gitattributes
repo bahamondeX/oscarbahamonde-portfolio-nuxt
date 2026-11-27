@@ -1,0 +1,2 @@
+# Treat local brochures as binary even if the PDF is ASCII-only.
+*.pdf binary

@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import { House, UserRound, BriefcaseBusiness, Blocks, FolderCode, Sparkles, Award, MessageCircle, BookOpen } from 'lucide-vue-next'
+import { House, UserRound, BriefcaseBusiness, Blocks, FolderCode, Award, MessageCircle, BookOpen } from 'lucide-vue-next'
 const { t } = useI18n()
 const localePath = useLocalePath()
 const route = useRoute()
 const items = [
   { id: 'home', icon: House }, { id: 'bio', icon: UserRound }, { id: 'experience', icon: BriefcaseBusiness },
-  { id: 'skills', icon: Blocks }, { id: 'projects', icon: FolderCode }, { id: 'services', icon: Sparkles },
+  { id: 'skills', icon: Blocks }, { id: 'projects', icon: FolderCode },
   { id: 'certifications', icon: Award }, { id: 'contact', icon: MessageCircle }, { id: 'blog', icon: BookOpen }
 ]
 const active = useState('active-section', () => 'home')

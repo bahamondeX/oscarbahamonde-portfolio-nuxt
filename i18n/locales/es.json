@@ -32,11 +32,11 @@
     "optional": "opcional"
   },
   "seo": {
-    "title": "Oscar Bahamonde — Ingeniería de IA, datos y cloud",
-    "description": "Ingeniero de software en Perú. IA aplicada, plataformas de datos, arquitectura cloud y consultoría 1:1. Conoce mi trabajo y construyamos tu próximo proyecto."
+    "title": "Oscar Bahamonde | Ingeniería de sistemas de IA",
+    "description": "Ingeniería de sistemas agénticos, plataformas de datos y observabilidad. Portafolio de Oscar Bahamonde con proyectos, código y evidencia técnica."
   },
   "hero": {
-    "eyebrow": "OSCAR BAHAMONDE · SOFTWARE ENGINEER",
+    "eyebrow": "OSCAR BAHAMONDE · AI SYSTEMS ENGINEER",
     "line1": "Ideas ambiciosas.",
     "line2": "Sistemas reales.",
     "intro": "Diseño y construyo software, datos e inteligencia artificial. De la primera idea a la infraestructura que la hace posible.",
@@ -73,10 +73,10 @@
     "trust": "Experiencia en"
   },
   "skills": {
-    "eyebrow": "03 / MI CAJA DE HERRAMIENTAS",
-    "title": "La herramienta correcta.",
-    "accent": "Para el problema correcto.",
-    "intro": "Tecnologías que conectan producto, datos e infraestructura."
+    "eyebrow": "Cómo construyo",
+    "title": "Sistemas de IA",
+    "accent": "en producción.",
+    "intro": "Orquestación, datos y evaluación con la misma disciplina que el software de producción."
   },
   "projects": {
     "eyebrow": "04 / TRABAJO SELECCIONADO",

@@ -32,11 +32,11 @@
     "optional": "optional"
   },
   "seo": {
-    "title": "Oscar Bahamonde — AI, Data & Cloud Engineering",
-    "description": "Software engineer based in Peru. Applied AI, data platforms, cloud architecture and 1:1 consulting. Explore my work and let’s build your next project."
+    "title": "Oscar Bahamonde | AI Systems Engineering",
+    "description": "Agentic systems, data platforms, and observability. Explore Oscar Bahamonde’s portfolio, code, and technical evidence."
   },
   "hero": {
-    "eyebrow": "OSCAR BAHAMONDE · SOFTWARE ENGINEER",
+    "eyebrow": "OSCAR BAHAMONDE · AI SYSTEMS ENGINEER",
     "line1": "Ambitious ideas.",
     "line2": "Real systems.",
     "intro": "I design and build software, data platforms and artificial intelligence. From the first idea to the infrastructure that makes it possible.",
@@ -73,10 +73,10 @@
     "trust": "Experience at"
   },
   "skills": {
-    "eyebrow": "03 / MY TOOLKIT",
-    "title": "The right tool.",
-    "accent": "For the right problem.",
-    "intro": "Technologies connecting product, data and infrastructure."
+    "eyebrow": "How I build",
+    "title": "AI systems",
+    "accent": "in production.",
+    "intro": "Orchestration, data, and evaluation with the same rigor as production software."
   },
   "projects": {
     "eyebrow": "04 / SELECTED WORK",

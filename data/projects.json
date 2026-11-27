@@ -1,34 +1,161 @@
 [
   {
-    "id": "voz",
-    "name": "VOZ",
-    "demo": "https://voz.oscarbahamonde.com",
-    "repo": null,
+    "id": "aegis",
+    "name": "Aegis AI",
+    "demo": "https://aegis.oscarbahamonde.com/demo/exposure/",
+    "repo": "https://github.com/bahamondeX/aegis-ai",
+    "image": "/projects/aegis/aegis-cover.webp",
+    "mark": "/projects/aegis/favicon.png",
     "stack": [
-      "Voice AI",
-      "Enterprise integrations"
+      "Apache Iceberg",
+      "Athena",
+      "Bedrock",
+      "Nuxt"
     ],
-    "image": "/images/projects/voz.webp",
     "description": {
-      "es": "Agentes de voz para conectar negocios y personas. Plataforma en desarrollo.",
-      "en": "Voice agents connecting businesses and people. A platform in development."
+      "es": "Inteligencia de vulnerabilidades con evidencia trazable, grafo y globo de observaciones históricas.",
+      "en": "Vulnerability intelligence with traceable evidence, a relationship graph, and a globe of historical observations."
     },
     "impact": {
-      "es": "Atención conversacional para empresas.",
-      "en": "Conversational customer service for businesses."
+      "es": "Ciberseguridad · Lakehouse",
+      "en": "Security · Lakehouse"
     },
-    "source": "https://oscarbahamonde.com/es",
+    "source": "https://aegis.oscarbahamonde.com/demo/exposure/",
     "stars": null,
     "imageKind": {
-      "es": "Sitio del proyecto",
-      "en": "Project website"
+      "es": "Demo pública",
+      "en": "Public demo"
     },
     "imageAlt": {
-      "es": "Captura real de VOZ en la web",
-      "en": "Actual screenshot of VOZ website"
+      "es": "Portada de Aegis AI",
+      "en": "Aegis AI cover art"
     },
-    "imageSource": "https://voz.oscarbahamonde.com",
-    "verifiedAt": "2026-11-14"
+    "brochure": {
+      "es": "/projects/aegis/AEGIS-AI-ES.pdf",
+      "en": "/projects/aegis/AEGIS-AI-EN.pdf"
+    },
+    "proof": {
+      "es": "821.404 registros EPSS reconciliados en staging",
+      "en": "821,404 EPSS records reconciled in staging"
+    },
+    "coverEs": null
+  },
+  {
+    "id": "connectivity",
+    "name": "Connectivity Copilot",
+    "demo": "https://connectivity.oscarbahamonde.com",
+    "repo": null,
+    "image": "/projects/connectivity/connectivity-cover.svg",
+    "mark": "/projects/connectivity/connectivity-mark.svg",
+    "stack": [
+      "AWS",
+      "FastAPI",
+      "Lighthouse",
+      "Nuxt"
+    ],
+    "description": {
+      "es": "Observabilidad web para dominios verificados: sondas distribuidas, métricas de navegador y análisis asistido.",
+      "en": "Web observability for verified domains: distributed probes, browser metrics, and assisted analysis."
+    },
+    "impact": {
+      "es": "Observabilidad · Diagnóstico web",
+      "en": "Observability · Web diagnostics"
+    },
+    "source": "https://connectivity.oscarbahamonde.com",
+    "stars": null,
+    "imageKind": {
+      "es": "Producto en línea",
+      "en": "Live product"
+    },
+    "imageAlt": {
+      "es": "Portada de Connectivity Copilot",
+      "en": "Connectivity Copilot cover art"
+    },
+    "brochure": {
+      "es": "/projects/connectivity/Connectivity-Copilot-ES.pdf",
+      "en": "/projects/connectivity/Connectivity-Copilot-EN.pdf"
+    },
+    "proof": null,
+    "coverEs": null
+  },
+  {
+    "id": "voz",
+    "name": "Voz",
+    "demo": "https://voz.oscarbahamonde.com",
+    "repo": null,
+    "image": "/projects/voz/voz-cover.webp",
+    "mark": "/projects/voz/favicon-voz.svg",
+    "stack": [
+      "ElevenLabs",
+      "Twilio",
+      "Nuxt",
+      "AWS"
+    ],
+    "description": {
+      "es": "Asistentes de voz para atención a clientes y un laboratorio web de documentos editables.",
+      "en": "Voice assistants for customer service and a live lab for editable business documents."
+    },
+    "impact": {
+      "es": "IA de voz · Automatización",
+      "en": "Voice AI · Automation"
+    },
+    "source": "https://voz.oscarbahamonde.com",
+    "stars": null,
+    "imageKind": {
+      "es": "Producto en línea",
+      "en": "Live product"
+    },
+    "imageAlt": {
+      "es": "Portada de Voz",
+      "en": "Voz cover art"
+    },
+    "brochure": {
+      "es": "/projects/voz/VOZ-Brochure-ES.pdf",
+      "en": "/projects/voz/VOZ-Brochure-EN.pdf"
+    },
+    "proof": null,
+    "coverEs": null
+  },
+  {
+    "id": "cauce",
+    "name": "Cauce",
+    "demo": null,
+    "repo": "https://github.com/bahamondeX/cauce",
+    "image": "/projects/cauce/cauce-cover.png",
+    "mark": "/projects/cauce/cauce-icon.svg",
+    "stack": [
+      "Rust",
+      "YAML",
+      "TLS",
+      "Prometheus"
+    ],
+    "description": {
+      "es": "Proxy inverso en Rust con configuración YAML y métricas Prometheus, probado con cargas comparables.",
+      "en": "A Rust reverse proxy with YAML configuration and Prometheus metrics, tested against matched workloads."
+    },
+    "impact": {
+      "es": "Infraestructura · Proyecto abierto",
+      "en": "Infrastructure · Open source"
+    },
+    "source": "https://github.com/bahamondeX/cauce",
+    "stars": null,
+    "imageKind": {
+      "es": "Código abierto",
+      "en": "Open source"
+    },
+    "imageAlt": {
+      "es": "Portada de Cauce",
+      "en": "Cauce cover art"
+    },
+    "brochure": {
+      "es": "/projects/cauce/CAUCE-brief.pdf",
+      "en": "/projects/cauce/CAUCE-brief.pdf"
+    },
+    "proof": {
+      "es": "Candidato histórico: 13 % menos CPU por solicitud exitosa a 1.000 req/s",
+      "en": "Historical candidate: 13% lower CPU per successful request at 1,000 req/s"
+    },
+    "coverEs": "/projects/cauce/cauce-cover-es.png"
   },
   {
     "id": "quipubase",
@@ -61,7 +188,11 @@
       "en": "Actual screenshot of Quipubase on GitHub"
     },
     "imageSource": "https://github.com/bahamondeX/quipubase",
-    "verifiedAt": "2026-11-14"
+    "verifiedAt": "2026-11-14",
+    "mark": null,
+    "brochure": null,
+    "proof": null,
+    "coverEs": null
   },
   {
     "id": "aiofauna",
@@ -94,6 +225,10 @@
       "en": "Actual screenshot of aiofauna on GitHub"
     },
     "imageSource": "https://github.com/obahamonde/aiofauna",
-    "verifiedAt": "2026-11-14"
+    "verifiedAt": "2026-11-14",
+    "mark": null,
+    "brochure": null,
+    "proof": null,
+    "coverEs": null
   }
 ]

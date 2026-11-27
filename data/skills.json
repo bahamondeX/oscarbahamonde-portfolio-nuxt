@@ -1,152 +1,121 @@
 [
   {
-    "id": "backend",
+    "id": "agents",
     "title": {
-      "es": "Lenguajes y backend",
-      "en": "Languages & backend"
+      "es": "Sistemas agénticos",
+      "en": "Agentic systems"
     },
     "skills": [
       {
-        "name": "Python",
-        "icon": "/icons/python.svg",
-        "custom": false
+        "name": "LangGraph",
+        "icon": "/icons/ai.svg"
       },
       {
-        "name": "TypeScript",
-        "icon": "/icons/typescript.svg",
-        "custom": false
+        "name": "LangChain",
+        "icon": "/icons/ai.svg"
       },
       {
-        "name": "JavaScript",
-        "icon": "/icons/javascript.svg",
-        "custom": false
+        "name": "MCP",
+        "icon": "/icons/ai.svg"
       },
       {
-        "name": "Vue.js",
-        "icon": "/icons/vuejs.svg",
-        "custom": false
+        "name": "Amazon Bedrock",
+        "icon": "/icons/amazonwebservices.svg"
       },
       {
-        "name": "FastAPI",
-        "icon": "/icons/fastapi.svg",
-        "custom": false
+        "name": "AgentCore",
+        "icon": "/icons/amazonwebservices.svg"
+      }
+    ]
+  },
+  {
+    "id": "evaluation",
+    "title": {
+      "es": "Evaluación y observabilidad",
+      "en": "Evaluation & observability"
+    },
+    "skills": [
+      {
+        "name": "RAG",
+        "icon": "/icons/ai.svg"
       },
       {
-        "name": "Flask",
-        "icon": "/icons/flask.svg",
-        "custom": false
+        "name": "LLM evaluations",
+        "icon": "/icons/ai.svg"
       },
       {
-        "name": "Node.js",
-        "icon": "/icons/nodejs.svg",
-        "custom": false
+        "name": "Guardrails",
+        "icon": "/icons/ai.svg"
+      },
+      {
+        "name": "OpenTelemetry",
+        "icon": "/icons/opentelemetry.svg"
+      },
+      {
+        "name": "Prometheus",
+        "icon": "/icons/observability.svg"
       }
     ]
   },
   {
     "id": "data",
     "title": {
-      "es": "Datos e IA",
-      "en": "Data & AI"
+      "es": "Datos para IA",
+      "en": "Data for AI"
     },
     "skills": [
       {
-        "name": "PostgreSQL",
-        "icon": "/icons/postgresql.svg",
-        "custom": false
+        "name": "Apache Iceberg",
+        "icon": "/icons/data.svg"
       },
       {
-        "name": "Apache Spark",
-        "icon": "/icons/apachespark.svg",
-        "custom": false
+        "name": "Athena",
+        "icon": "/icons/amazonwebservices.svg"
       },
       {
-        "name": "Hadoop",
-        "icon": "/icons/hadoop.svg",
-        "custom": false
+        "name": "Amazon S3",
+        "icon": "/icons/amazonwebservices.svg"
+      },
+      {
+        "name": "DuckDB",
+        "icon": "/icons/data.svg"
       },
       {
         "name": "Milvus",
-        "icon": "/icons/milvus.svg",
-        "custom": false
-      },
-      {
-        "name": "Firebase",
-        "icon": "/icons/firebase.svg",
-        "custom": false
-      },
-      {
-        "name": "Agentic AI & RAG",
-        "icon": "/icons/ai.svg",
-        "custom": true
+        "icon": "/icons/milvus.svg"
       }
     ]
   },
   {
-    "id": "cloud",
+    "id": "delivery",
     "title": {
-      "es": "Cloud e infraestructura",
-      "en": "Cloud & infrastructure"
+      "es": "Ingeniería y despliegue",
+      "en": "Engineering & delivery"
     },
     "skills": [
       {
-        "name": "AWS",
-        "icon": "/icons/amazonwebservices.svg",
-        "custom": false
+        "name": "Python",
+        "icon": "/icons/python.svg"
       },
       {
-        "name": "Google Cloud",
-        "icon": "/icons/googlecloud.svg",
-        "custom": false
+        "name": "FastAPI",
+        "icon": "/icons/fastapi.svg"
+      },
+      {
+        "name": "TypeScript",
+        "icon": "/icons/typescript.svg"
       },
       {
         "name": "Docker",
-        "icon": "/icons/docker.svg",
-        "custom": false
+        "icon": "/icons/docker.svg"
       },
       {
         "name": "Kubernetes",
-        "icon": "/icons/kubernetes.svg",
-        "custom": false
+        "icon": "/icons/kubernetes.svg"
       },
       {
         "name": "Terraform",
-        "icon": "/icons/terraform.svg",
-        "custom": false
-      },
-      {
-        "name": "Ansible",
-        "icon": "/icons/ansible.svg",
-        "custom": false
-      }
-    ]
-  },
-  {
-    "id": "observability",
-    "title": {
-      "es": "Observabilidad y mensajería",
-      "en": "Observability & messaging"
-    },
-    "skills": [
-      {
-        "name": "OpenTelemetry",
-        "icon": "/icons/opentelemetry.svg",
-        "custom": false
-      },
-      {
-        "name": "RabbitMQ",
-        "icon": "/icons/rabbitmq.svg",
-        "custom": false
-      },
-      {
-        "name": "GitLab",
-        "icon": "/icons/gitlab.svg",
-        "custom": false
-      },
-      {
-        "name": "TeamCity",
-        "icon": "/icons/teamcity.svg",
-        "custom": false
+        "icon": "/icons/terraform.svg"
       }
     ]
   }

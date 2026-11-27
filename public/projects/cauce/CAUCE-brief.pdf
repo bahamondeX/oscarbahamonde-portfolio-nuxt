@@ -1,0 +1,131 @@
+%PDF-1.4
+%âãÏÓ
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 7 0 R /F2 8 0 R >> >> /Contents 5 0 R /Annots [9 0 R] >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 7 0 R /F2 8 0 R >> >> /Contents 6 0 R /Annots [9 0 R] >>
+endobj
+5 0 obj
+<< /Length 3211 >>
+stream
+0.976 0.988 0.984 rg 0 0 612 792 re f
+0.063 0.098 0.137 rg 0 528 612 264 re f
+0.365 0.898 0.753 rg 0 786 612 6 re f
+0.365 0.898 0.753 RG 4 w 42 740 m 58 740 l 76 740 73 728 91 728 c S 42 716 m 58 716 l 76 716 73 728 91 728 c S 0.941 0.969 0.965 RG 3 w 84 734 m 92 728 l 84 722 l S
+BT /F2 24 Tf 0.941 0.969 0.965 rg 1 0 0 1 106 721 Tm (Cauce) Tj ET
+BT /F2 10 Tf 0.365 0.898 0.753 rg 1 0 0 1 42 676 Tm (REDES DE CÓDIGO ABIERTO  /  FICHA TÉCNICA) Tj ET
+BT /F2 35 Tf 0.941 0.969 0.965 rg 1 0 0 1 39 628 Tm (Una ruta clara para) Tj ET
+BT /F2 35 Tf 0.941 0.969 0.965 rg 1 0 0 1 39 589 Tm (tus servicios.) Tj ET
+BT /F1 12 Tf 0.365 0.898 0.753 rg 1 0 0 1 42 550 Tm (Proxy inverso HTTP en Rust  ·  Autohospedado  ·  Apache-2.0) Tj ET
+BT /F2 18 Tf 0.063 0.098 0.137 rg 1 0 0 1 42 488 Tm (Un punto de entrada para APIs y conexiones largas) Tj ET
+BT /F1 12 Tf 0.268 0.344 0.381 rg 1 0 0 1 42 458 Tm (Cauce valida la configuración antes de recargarla, reusa conexiones y ofrece métricas) Tj ET
+BT /F1 12 Tf 0.268 0.344 0.381 rg 1 0 0 1 42 442 Tm (para que puedas operar el proxy en tu infraestructura.) Tj ET
+0.890 0.949 0.933 rg 42 255 168 150 re f
+BT /F2 10 Tf 0.063 0.098 0.137 rg 1 0 0 1 52 374 Tm (01 / ENRUTAMIENTO) Tj ET
+BT /F1 11 Tf 0.268 0.344 0.381 rg 1 0 0 1 52 349 Tm (Host exacto y prefijo de) Tj ET
+BT /F1 11 Tf 0.268 0.344 0.381 rg 1 0 0 1 52 334 Tm (ruta; balanceo) Tj ET
+BT /F1 11 Tf 0.268 0.344 0.381 rg 1 0 0 1 52 319 Tm (round-robin o por menor) Tj ET
+BT /F1 11 Tf 0.268 0.344 0.381 rg 1 0 0 1 52 304 Tm (número de solicitudes) Tj ET
+BT /F1 11 Tf 0.268 0.344 0.381 rg 1 0 0 1 52 289 Tm (activas.) Tj ET
+0.890 0.949 0.933 rg 221 255 168 150 re f
+BT /F2 10 Tf 0.063 0.098 0.137 rg 1 0 0 1 231 374 Tm (02 / PROTOCOLOS) Tj ET
+BT /F1 11 Tf 0.268 0.344 0.381 rg 1 0 0 1 231 349 Tm (HTTP/1.1, HTTP/2, gRPC,) Tj ET
+BT /F1 11 Tf 0.268 0.344 0.381 rg 1 0 0 1 231 334 Tm (WebSocket y SSE.) Tj ET
+BT /F1 11 Tf 0.268 0.344 0.381 rg 1 0 0 1 231 319 Tm (Transmisión de cuerpos y) Tj ET
+BT /F1 11 Tf 0.268 0.344 0.381 rg 1 0 0 1 231 304 Tm (conexiones persistentes.) Tj ET
+0.890 0.949 0.933 rg 400 255 168 150 re f
+BT /F2 10 Tf 0.063 0.098 0.137 rg 1 0 0 1 410 374 Tm (03 / OPERACIÓN) Tj ET
+BT /F1 11 Tf 0.268 0.344 0.381 rg 1 0 0 1 410 349 Tm (YAML o TOML, HTTPS,) Tj ET
+BT /F1 11 Tf 0.268 0.344 0.381 rg 1 0 0 1 410 334 Tm (cierre gradual, métricas) Tj ET
+BT /F1 11 Tf 0.268 0.344 0.381 rg 1 0 0 1 410 319 Tm (Prometheus y registros) Tj ET
+BT /F1 11 Tf 0.268 0.344 0.381 rg 1 0 0 1 410 304 Tm (JSONL opcionales.) Tj ET
+BT /F2 13 Tf 0.063 0.098 0.137 rg 1 0 0 1 42 220 Tm (Alcance público) Tj ET
+BT /F1 12 Tf 0.268 0.344 0.381 rg 1 0 0 1 42 194 Tm (La versión pública no incluye HTTP/3 de cara al cliente, TLS mutuo ni proxy) Tj ET
+BT /F1 12 Tf 0.268 0.344 0.381 rg 1 0 0 1 42 178 Tm (TCP/UDP genérico. No se promete paridad ni superioridad general de rendimiento.) Tj ET
+0.063 0.098 0.137 rg 42 82 527 58 re f
+BT /F2 12 Tf 0.941 0.969 0.965 rg 1 0 0 1 56 116 Tm (Ver el repositorio y ejecutar la demo local) Tj ET
+BT /F1 10 Tf 0.365 0.898 0.753 rg 1 0 0 1 56 97 Tm (github.com/bahamondeX/cauce) Tj ET
+BT /F2 9 Tf 0.268 0.344 0.381 rg 1 0 0 1 42 46 Tm (DOCUMENTACIÓN EN ESPAÑOL  /  ALCANCE DE LA VERSIÓN PÚBLICA) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Length 3245 >>
+stream
+0.976 0.988 0.984 rg 0 0 612 792 re f
+0.063 0.098 0.137 rg 0 528 612 264 re f
+0.365 0.898 0.753 rg 0 786 612 6 re f
+0.365 0.898 0.753 RG 4 w 42 740 m 58 740 l 76 740 73 728 91 728 c S 42 716 m 58 716 l 76 716 73 728 91 728 c S 0.941 0.969 0.965 RG 3 w 84 734 m 92 728 l 84 722 l S
+BT /F2 24 Tf 0.941 0.969 0.965 rg 1 0 0 1 106 721 Tm (Cauce) Tj ET
+BT /F2 10 Tf 0.365 0.898 0.753 rg 1 0 0 1 42 676 Tm (OPEN SOURCE NETWORKING  /  PRODUCT BRIEF) Tj ET
+BT /F2 35 Tf 0.941 0.969 0.965 rg 1 0 0 1 39 628 Tm (A clear path for) Tj ET
+BT /F2 35 Tf 0.941 0.969 0.965 rg 1 0 0 1 39 589 Tm (service traffic.) Tj ET
+BT /F1 12 Tf 0.365 0.898 0.753 rg 1 0 0 1 42 550 Tm (Rust HTTP reverse proxy  ·  Self-hosted  ·  Apache-2.0) Tj ET
+BT /F2 18 Tf 0.063 0.098 0.137 rg 1 0 0 1 42 488 Tm (One entry point for APIs and long-lived streams) Tj ET
+BT /F1 12 Tf 0.268 0.344 0.381 rg 1 0 0 1 42 458 Tm (Cauce validates configuration before reload, pools upstream connections, and exposes) Tj ET
+BT /F1 12 Tf 0.268 0.344 0.381 rg 1 0 0 1 42 442 Tm (metrics so you can operate the proxy on your infrastructure.) Tj ET
+0.890 0.949 0.933 rg 42 255 168 150 re f
+BT /F2 10 Tf 0.063 0.098 0.137 rg 1 0 0 1 52 374 Tm (01 / ROUTING) Tj ET
+BT /F1 11 Tf 0.268 0.344 0.381 rg 1 0 0 1 52 349 Tm (Exact host and) Tj ET
+BT /F1 11 Tf 0.268 0.344 0.381 rg 1 0 0 1 52 334 Tm (path-prefix routing;) Tj ET
+BT /F1 11 Tf 0.268 0.344 0.381 rg 1 0 0 1 52 319 Tm (round-robin or) Tj ET
+BT /F1 11 Tf 0.268 0.344 0.381 rg 1 0 0 1 52 304 Tm (least-inflight load) Tj ET
+BT /F1 11 Tf 0.268 0.344 0.381 rg 1 0 0 1 52 289 Tm (balancing.) Tj ET
+0.890 0.949 0.933 rg 221 255 168 150 re f
+BT /F2 10 Tf 0.063 0.098 0.137 rg 1 0 0 1 231 374 Tm (02 / PROTOCOLS) Tj ET
+BT /F1 11 Tf 0.268 0.344 0.381 rg 1 0 0 1 231 349 Tm (HTTP/1.1, HTTP/2, gRPC,) Tj ET
+BT /F1 11 Tf 0.268 0.344 0.381 rg 1 0 0 1 231 334 Tm (WebSockets and SSE, with) Tj ET
+BT /F1 11 Tf 0.268 0.344 0.381 rg 1 0 0 1 231 319 Tm (streaming bodies and) Tj ET
+BT /F1 11 Tf 0.268 0.344 0.381 rg 1 0 0 1 231 304 Tm (pooled connections.) Tj ET
+0.890 0.949 0.933 rg 400 255 168 150 re f
+BT /F2 10 Tf 0.063 0.098 0.137 rg 1 0 0 1 410 374 Tm (03 / OPERATIONS) Tj ET
+BT /F1 11 Tf 0.268 0.344 0.381 rg 1 0 0 1 410 349 Tm (YAML or TOML, HTTPS,) Tj ET
+BT /F1 11 Tf 0.268 0.344 0.381 rg 1 0 0 1 410 334 Tm (graceful draining,) Tj ET
+BT /F1 11 Tf 0.268 0.344 0.381 rg 1 0 0 1 410 319 Tm (Prometheus metrics and) Tj ET
+BT /F1 11 Tf 0.268 0.344 0.381 rg 1 0 0 1 410 304 Tm (optional JSONL access) Tj ET
+BT /F1 11 Tf 0.268 0.344 0.381 rg 1 0 0 1 410 289 Tm (logs.) Tj ET
+BT /F2 13 Tf 0.063 0.098 0.137 rg 1 0 0 1 42 220 Tm (Public release scope) Tj ET
+BT /F1 12 Tf 0.268 0.344 0.381 rg 1 0 0 1 42 194 Tm (The public version does not ship downstream HTTP/3, mutual TLS or general-purpose) Tj ET
+BT /F1 12 Tf 0.268 0.344 0.381 rg 1 0 0 1 42 178 Tm (TCP/UDP proxying. No general performance or compatibility claim is made.) Tj ET
+0.063 0.098 0.137 rg 42 82 527 58 re f
+BT /F2 12 Tf 0.941 0.969 0.965 rg 1 0 0 1 56 116 Tm (Open the repository and run the local demo) Tj ET
+BT /F1 10 Tf 0.365 0.898 0.753 rg 1 0 0 1 56 97 Tm (github.com/bahamondeX/cauce) Tj ET
+BT /F2 9 Tf 0.268 0.344 0.381 rg 1 0 0 1 42 46 Tm (ENGLISH DOCUMENTATION  /  PUBLIC VERSION SCOPE) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+8 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+9 0 obj
+<< /Type /Annot /Subtype /Link /Rect [42 82 569 140] /Border [0 0 0] /A << /S /URI /URI (https://github.com/bahamondeX/cauce) >> >>
+endobj
+10 0 obj
+<< /Title (Cauce - ES and EN Product Brief) /Subject (Self-hosted open source Rust HTTP reverse proxy) >>
+endobj
+xref
+0 11
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000127 00000 n 
+0000000279 00000 n 
+0000000431 00000 n 
+0000003693 00000 n 
+0000006989 00000 n 
+0000007086 00000 n 
+0000007188 00000 n 
+0000007335 00000 n 
+trailer
+<< /Size 11 /Root 1 0 R /Info 10 0 R >>
+startxref
+7457
+%%EOF

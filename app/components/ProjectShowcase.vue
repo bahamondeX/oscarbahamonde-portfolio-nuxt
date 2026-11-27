@@ -1,17 +1,62 @@
 <script setup lang="ts">
+import { ArrowUpRight, BookOpen, Github } from 'lucide-vue-next'
 import projects from '../../data/projects.json'
 const { locale } = useI18n()
 const lang = computed(() => locale.value === 'en' ? 'en' : 'es')
+const featured = projects.slice(0, 4)
+const additional = projects.slice(4)
 </script>
+
 <template>
   <div class="project-showcase">
-    <article v-for="(project, i) in projects" :key="project.id" class="showcase-card" data-reveal>
-      <a class="project-preview" :href="project.demo || project.repo || project.source" target="_blank" rel="noopener noreferrer" :aria-label="`${project.name}: ${lang === 'es' ? 'abrir proyecto' : 'open project'}`"><img v-if="project.image" :src="project.image" :alt="project.imageAlt[lang]" width="1100" height="680" loading="lazy" decoding="async"><span v-else class="project-wordmark">{{ project.name }}</span><span class="project-preview-kind">{{ project.imageKind[lang] }}</span></a>
-      <div class="project-details"><p class="project-index">{{ String(i+1).padStart(2,'0') }} / {{ project.impact[lang] }}</p><h3>{{ project.name }}</h3><p>{{ project.description[lang] }}</p><ul class="project-stack" :aria-label="lang === 'es' ? 'Tecnologías' : 'Technologies'"><li v-for="tech in project.stack" :key="tech">{{ tech }}</li></ul><div class="project-links"><a v-if="project.demo" :href="project.demo" target="_blank" rel="noopener noreferrer">{{ lang === 'es' ? 'Explorar proyecto' : 'Explore project' }} ↗</a><a v-if="project.repo" :href="project.repo" target="_blank" rel="noopener noreferrer">GitHub ↗<span v-if="project.stars !== null" class="project-stars" :title="lang === 'es' ? 'Estrellas observadas en la auditoría' : 'Stars observed during the audit'"> · {{ project.stars }} ★</span></a></div></div>
-    </article>
+    <div class="featured-grid">
+      <article v-for="project in featured" :key="project.id" class="showcase-card" data-reveal>
+        <a class="project-preview" :href="project.demo || project.repo || project.source" target="_blank" rel="noopener noreferrer" :aria-label="`${project.name}: ${lang === 'es' ? 'abrir proyecto' : 'open project'}`">
+          <img :src="lang === 'es' && project.coverEs ? project.coverEs : project.image" :alt="project.imageAlt[lang]" width="1200" height="630" loading="lazy" decoding="async">
+        </a>
+        <div class="project-details">
+          <div class="project-meta"><span>{{ project.impact[lang] }}</span><span class="project-status">{{ project.imageKind[lang] }}</span></div>
+          <div class="project-title"><img v-if="project.mark" :src="project.mark" alt="" width="35" height="35" loading="lazy"><h3>{{ project.name }}</h3></div>
+          <p>{{ project.description[lang] }}</p>
+          <div v-if="project.proof" class="project-proof">{{ project.proof[lang] }}</div>
+          <ul class="project-stack" :aria-label="lang === 'es' ? 'Tecnologías' : 'Technologies'"><li v-for="tech in project.stack" :key="tech">{{ tech }}</li></ul>
+          <div class="project-links">
+            <a v-if="project.demo" :href="project.demo" target="_blank" rel="noopener noreferrer">{{ lang === 'es' ? 'Abrir proyecto' : 'Open project' }} <ArrowUpRight :size="14" aria-hidden="true" /></a>
+            <a v-if="project.repo" :href="project.repo" target="_blank" rel="noopener noreferrer"><Github :size="15" aria-hidden="true" /> GitHub</a>
+            <a v-if="project.brochure" :href="project.brochure[lang]" target="_blank" rel="noopener noreferrer" :aria-label="`${project.name} · ${lang === 'es' ? 'Brochure en español' : 'English brochure'} (PDF)`"><BookOpen :size="15" aria-hidden="true" /> Brochure <span class="file-type">PDF</span></a>
+          </div>
+        </div>
+      </article>
+    </div>
+    <details class="additional" data-reveal>
+      <summary>{{ lang === 'es' ? 'Más proyectos de código abierto' : 'More open-source projects' }}</summary>
+      <ul><li v-for="project in additional" :key="project.id"><a :href="project.repo || project.source" target="_blank" rel="noopener noreferrer">{{ project.name }} <ArrowUpRight :size="14" aria-hidden="true" /></a><span>{{ project.description[lang] }}</span></li></ul>
+    </details>
   </div>
 </template>
+
 <style scoped>
-.project-showcase{display:grid;gap:1.6rem}.showcase-card{display:grid;grid-template-columns:1.2fr 1fr;border:1px solid var(--border,#dce2ec);border-radius:26px;overflow:hidden;background:var(--surface,#fff);transition:transform .3s,box-shadow .3s}.showcase-card:hover{transform:translateY(-4px);box-shadow:0 24px 60px #03224c16}.project-preview{position:relative;display:block;min-height:280px;overflow:hidden;background:#071426}.project-preview img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .6s}.showcase-card:hover .project-preview img{transform:scale(1.025)}.project-preview-kind{position:absolute;bottom:14px;left:14px;border-radius:30px;background:#071426e8;color:#fff;border:1px solid #ffffff36;padding:.4rem .7rem;font-size:.65rem}.project-details{padding:2rem}.project-index{font-size:.7rem!important;line-height:1.6;color:var(--muted,#5c6677)}.project-details h3{font-size:2rem;letter-spacing:-.05em;margin:.5rem 0 .8rem}.project-details>p{font-size:.9rem;line-height:1.8}.project-stack{display:flex;flex-wrap:wrap;gap:.45rem;list-style:none;padding:0;margin:1.3rem 0}.project-stack li{border:1px solid var(--border,#dce2ec);border-radius:30px;padding:.35rem .65rem;font-size:.67rem}.project-links{display:flex;flex-wrap:wrap;gap:1.25rem;margin-top:1.4rem;font-size:.8rem;font-weight:600}.project-links a{color:var(--accent,#3b61bd)}.project-stars{font-size:.7rem;color:var(--muted,#5c6677)}.project-wordmark{display:grid;place-items:center;min-height:300px;font-size:3rem;font-weight:700;color:white}a:focus-visible{outline:3px solid #26c7c1;outline-offset:4px}
-@media(max-width:760px){.showcase-card{grid-template-columns:1fr}.project-preview{min-height:0;aspect-ratio:16/10}.project-details{padding:1.4rem}.project-details h3{font-size:1.7rem}}@media(prefers-reduced-motion:reduce){.showcase-card,.project-preview img{transition:none}.showcase-card:hover,.showcase-card:hover .project-preview img{transform:none}}
+.featured-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,3vw,1.5rem)}
+.showcase-card{display:flex;min-width:0;flex-direction:column;border:1px solid var(--border);border-radius:24px;overflow:hidden;background:var(--surface);transition:box-shadow .25s}
+.showcase-card:hover{box-shadow:0 20px 46px #07142617}
+.project-preview{display:block;aspect-ratio:1200/630;overflow:hidden;background:#101923}
+.project-preview img{display:block;width:100%;height:100%;object-fit:contain}
+.project-details{display:flex;flex:1;flex-direction:column;padding:clamp(1rem,3vw,1.6rem)}
+.project-meta{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .65rem;color:var(--muted);font-size:.73rem;font-weight:650}
+.project-status,.file-type{display:inline-block;border:1px solid var(--border);border-radius:100px;padding:.2rem .55rem;background:var(--bg)}
+.project-title{display:flex;align-items:center;gap:.64rem;margin:.85rem 0 .45rem}.project-title img{object-fit:contain}
+.project-title h3{font-size:clamp(1.37rem,3vw,1.92rem);letter-spacing:-.045em;line-height:1.15;margin:0}
+.project-details>p{font-size:.9rem;line-height:1.6;margin:0;color:var(--muted)}
+.project-proof{margin-top:.56rem;color:var(--accent);font-size:.75rem;font-weight:700}
+.project-stack{display:flex;flex-wrap:wrap;gap:.43rem;list-style:none;padding:0;margin:1rem 0 1.1rem}
+.project-stack li{border:1px solid var(--border);border-radius:6px;padding:.27rem .5rem;font-size:.68rem}
+.project-links{display:flex;flex-wrap:wrap;gap:.4rem 1rem;align-items:center;border-top:1px solid var(--border);padding-top:.7rem;margin-top:auto}
+.project-links a,.additional a{display:inline-flex;align-items:center;gap:.35rem;color:var(--accent);font-size:.82rem;font-weight:700;min-height:40px}
+.file-type{font-size:.59rem;padding:.13rem .33rem;color:var(--muted)}
+.additional{margin-top:1.2rem;border:1px solid var(--border);border-radius:16px;background:var(--surface);padding:.95rem 1.1rem}
+.additional summary{cursor:pointer;font-weight:700;font-size:.89rem}
+.additional ul{list-style:none;padding:0;margin:.35rem 0 0}.additional li{display:flex;flex-wrap:wrap;gap:0 .6rem;align-items:center;color:var(--muted);font-size:.8rem}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.project-preview:focus-visible{outline-offset:-4px}
+@media(max-width:700px){.featured-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.showcase-card{transition:none}}
 </style>
