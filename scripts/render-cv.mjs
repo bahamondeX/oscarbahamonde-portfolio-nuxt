@@ -13,7 +13,7 @@ const roles = items => items.map(item => {
   const [company, role, dates] = item.heading.split(' | ')
   return `<article class="role"><h3><strong>${esc(company)}</strong> | ${esc(role)} | ${esc(dates)}</h3><ul>${item.bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul></article>`
 }).join('')
-const projects = cv.projects.map(item => `<article class="project"><h3>${link(item.href, item.name)} | ${esc(item.label)}</h3>${para(item.body)}${item.name === 'Cauce' ? `<p>${link('https://medium.com/@obahamonde/el-future-de-11-kb-que-encontramos-al-medir-cauce-contra-nginx-177810c52110', 'Read the benchmark write-up on Medium')}</p>` : item.name === 'Quipubase and aiofauna' ? `<p>${link('https://github.com/obahamonde/aiofauna', 'aiofauna on GitHub')}</p>` : ''}</article>`).join('')
+const projects = cv.projects.map(item => `<article class="project"><h3>${link(item.href, item.name)} | ${esc(item.label)}</h3>${para(item.body)}${item.name === 'Cauce' ? `<p>${link('https://github.com/bahamondeX/cauce', 'Source on GitHub')} · ${link('https://medium.com/@obahamonde/el-future-de-11-kb-que-encontramos-al-medir-cauce-contra-nginx-177810c52110', 'Read the benchmark write-up on Medium')}</p>` : item.name === 'Quipubase and aiofauna' ? `<p>${link('https://github.com/obahamonde/aiofauna', 'aiofauna on GitHub')}</p>` : ''}</article>`).join('')
 
 function render(pro) {
   return `<!doctype html><html lang="en"><meta charset="utf-8"><title>${esc(cv.name)} | ${esc(cv.title)}</title>

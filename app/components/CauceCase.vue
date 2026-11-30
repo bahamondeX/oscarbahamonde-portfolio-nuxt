@@ -1,5 +1,7 @@
 <script setup lang="ts">
-const { t } = useI18n()
+import { cauceProjectSite } from '../utils/project-site'
+
+const { t, locale } = useI18n()
 </script>
 
 <template>
@@ -11,6 +13,7 @@ const { t } = useI18n()
         <p>{{ t('bench.problem') }}</p>
         <p>{{ t('bench.decision') }}</p>
         <nav class="case-links" :aria-label="t('bench.sources')">
+          <a :href="cauceProjectSite(locale)">{{ t('bench.explore') }}</a>
           <a href="https://medium.com/@obahamonde/el-future-de-11-kb-que-encontramos-al-medir-cauce-contra-nginx-177810c52110">{{ t('career.medium') }}</a><a href="https://github.com/bahamondeX/cauce">GitHub</a><a href="https://hub.docker.com/r/obahamondev/cauce/tags">Docker Hub</a>
         </nav>
       </div>
@@ -21,6 +24,7 @@ const { t } = useI18n()
           <tbody><tr><th scope="row">40</th><td>{{ t('bench.cpu40') }}</td><td>{{ t('bench.nginx40') }}</td></tr>
           <tr><th scope="row">100</th><td>{{ t('bench.cpu100') }}</td><td>{{ t('bench.nginx100') }}</td></tr></tbody>
         </table>
+        <p>{{ t('bench.result100') }}</p>
         <p>{{ t('bench.method') }}</p>
         <p class="release"><strong>{{ t('bench.releaseLabel') }}</strong> {{ t('bench.release') }}</p>
       </div>

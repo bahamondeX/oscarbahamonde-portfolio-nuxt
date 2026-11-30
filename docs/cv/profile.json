@@ -75,8 +75,8 @@
     {
       "name": "Cauce",
       "label": "Open-source Rust reverse proxy",
-      "href": "https://github.com/bahamondeX/cauce",
-      "body": "Built and profiled a Rust reverse proxy. In a paired Colima ARM64 HTTPS benchmark at 100 TLS connections, Cauce used 16.93 µs CPU/GET versus 22.08 µs for NGINX 1.30.8. Published a reproducible scope and wrote about the allocation bottleneck on Medium."
+      "href": "https://cauce.oscarbahamonde.com/en",
+      "body": "Built a Rust reverse proxy and published a reproducible NGINX 1.30.8 comparison. At 100 TLS connections on Colima ARM64, Cauce used 23% less CPU per GET and served 17% more GETs per second. NGINX used less memory after drain."
     },
     {
       "name": "Quipubase and aiofauna",

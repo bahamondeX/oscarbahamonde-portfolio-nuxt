@@ -130,7 +130,7 @@
   {
     "id": "cauce",
     "name": "Cauce",
-    "demo": null,
+    "demo": "https://cauce.oscarbahamonde.com/",
     "repo": "https://github.com/bahamondeX/cauce",
     "image": "/projects/cauce/cauce-cover.png",
     "mark": "/projects/cauce/cauce-icon.svg",
@@ -141,8 +141,8 @@
       "Prometheus"
     ],
     "description": {
-      "es": "Para aislar el coste de un GET sobre TLS, medimos el camino HTTP/1.1 de este proxy inverso en Rust.",
-      "en": "To isolate the cost of a GET over TLS, we measured the HTTP/1.1 path through this Rust reverse proxy."
+      "es": "Proxy inverso de código abierto en Rust con configuración YAML. Su sitio reúne benchmarks reproducibles frente a NGINX, ejemplos de configuración y una guía de inicio.",
+      "en": "Open-source Rust reverse proxy configured in YAML. Its project site brings together reproducible NGINX benchmarks, configuration examples, and a quickstart."
     },
     "impact": {
       "es": "Infraestructura · Proyecto abierto",

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ArrowUpRight, BookOpen, Github } from 'lucide-vue-next'
 import projects from '../../data/projects.json'
+import { projectSite } from '../utils/project-site'
 const { locale, t } = useI18n()
 const lang = computed(() => locale.value === 'en' ? 'en' : 'es')
 const featured = projects.filter(project => 'featured' in project && project.featured)
@@ -11,7 +12,7 @@ const additional = projects.filter(project => !('featured' in project && project
   <div class="project-showcase">
     <div class="featured-grid">
       <article v-for="project in featured" :key="project.id" class="showcase-card" :class="{ 'showcase-card-wide': project.id === 'ob-auth' }" :id="'project-' + project.id" data-reveal>
-        <a class="project-preview" :href="project.demo || project.repo || project.source" target="_blank" rel="noopener noreferrer" :aria-label="`${project.name}: ${lang === 'es' ? 'abrir proyecto' : 'open project'}`">
+        <a class="project-preview" :href="projectSite(project, lang) || project.repo || project.source" target="_blank" rel="noopener noreferrer" :aria-label="`${project.name}: ${lang === 'es' ? 'abrir proyecto' : 'open project'}`">
           <img :src="lang === 'es' && project.coverEs ? project.coverEs : project.image" :alt="project.imageAlt[lang]" width="1200" :height="project.id === 'ob-auth' ? 480 : 630" loading="lazy" decoding="async">
         </a>
         <div class="project-details">
@@ -21,7 +22,7 @@ const additional = projects.filter(project => !('featured' in project && project
           <div v-if="project.proof" class="project-proof">{{ project.proof[lang] }}</div>
           <ul class="project-stack" :aria-label="lang === 'es' ? 'Tecnologías' : 'Technologies'"><li v-for="tech in project.stack" :key="tech">{{ tech }}</li></ul>
           <div class="project-links">
-            <a v-if="project.demo" class="principal" :href="project.demo" target="_blank" rel="noopener noreferrer">{{ lang === 'es' ? 'Abrir producto' : 'Open product' }} <ArrowUpRight :size="14" aria-hidden="true" /></a>
+            <a v-if="project.demo" class="principal" :href="projectSite(project, lang)" target="_blank" rel="noopener noreferrer">{{ project.id === 'cauce' ? t('bench.projectSite') : lang === 'es' ? 'Abrir producto' : 'Open product' }} <ArrowUpRight :size="14" aria-hidden="true" /></a>
             <NuxtLink :class="{ principal: !project.demo }" :to="'/' + lang + '/projects/' + project.id">{{ lang === 'es' ? 'Ver caso' : 'View case' }} <ArrowUpRight :size="14" aria-hidden="true" /></NuxtLink>
             <a v-if="project.repo" :href="project.repo" target="_blank" rel="noopener noreferrer"><Github :size="15" aria-hidden="true" /> {{ 'repoPrivate' in project && project.repoPrivate ? t('career.privateRepo') : 'GitHub' }}</a>
             <a v-if="'dockerHub' in project && project.dockerHub" :href="project.dockerHub" target="_blank" rel="noopener noreferrer">Docker Hub <ArrowUpRight :size="14" aria-hidden="true" /></a>

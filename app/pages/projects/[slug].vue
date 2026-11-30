@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ArrowUpRight, ArrowLeft, BookOpen, Github } from 'lucide-vue-next'
 import projects from '../../../data/projects.json'
+import { projectSite } from '../../utils/project-site'
 
 const route = useRoute()
 const { locale, t } = useI18n()
@@ -33,7 +34,7 @@ useSeoMeta({
     <p class="lead-copy">{{ card.description[lang] }}</p>
     <p v-if="card.proof" class="scope">{{ card.proof[lang] }}</p>
     <div class="links">
-      <a v-if="card.demo" :href="card.demo" class="button primary">{{ lang === 'es' ? 'Abrir proyecto' : 'Open project' }} <ArrowUpRight :size="16" aria-hidden="true" /></a>
+      <a v-if="card.demo" :href="projectSite(card, lang)" class="button primary">{{ card.id === 'cauce' ? t('bench.projectSite') : lang === 'es' ? 'Abrir proyecto' : 'Open project' }} <ArrowUpRight :size="16" aria-hidden="true" /></a>
       <a v-if="card.repo" :href="card.repo" class="button"><Github :size="16" aria-hidden="true" /> {{ 'repoPrivate' in card && card.repoPrivate ? t('career.privateRepo') : 'GitHub' }}</a>
       <a v-if="'dockerHub' in card && card.dockerHub" :href="card.dockerHub" class="button">Docker Hub <ArrowUpRight :size="16" aria-hidden="true" /></a>
       <a v-if="'article' in card && card.article" :href="card.article" class="button">{{ t('career.medium') }} <ArrowUpRight :size="16" aria-hidden="true" /></a>

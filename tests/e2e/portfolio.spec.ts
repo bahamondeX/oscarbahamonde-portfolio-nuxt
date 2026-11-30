@@ -144,6 +144,9 @@ for (const locale of ['es', 'en']) {
       expect(response.headers()['content-type']).toContain('application/pdf')
       expect((await response.body()).subarray(0, 5).toString()).toBe('%PDF-')
     }
+    const landing = 'https://cauce.oscarbahamonde.com/' + (locale === 'en' ? 'en' : '')
+    await expect(page.locator('#project-cauce .project-links a.principal')).toHaveAttribute('href', landing)
+    await expect(page.locator('#cauce-case a[href="' + landing + '"]')).toHaveCount(1)
     const video = page.locator('.career-video')
     await video.locator('a').click({ trial: true })
     await expect(video.locator('a')).toHaveAttribute('href', 'https://www.youtube.com/watch?v=oLf1mgsvFYA')
@@ -155,8 +158,10 @@ for (const locale of ['es', 'en']) {
       await page.goto(`/${locale}/projects/${slug}`)
       const github = page.locator(`.links a[href="https://github.com/bahamondeX/${repo}"]`)
       await expect(github).toBeVisible()
-      if (slug === 'cauce') await expect(page.locator('.links a[href^="https://medium.com"]')).toBeVisible()
-      else await expect(github).toContainText(/private|privado/)
+      if (slug === 'cauce') {
+        await expect(page.locator('.links a[href^="https://medium.com"]')).toBeVisible()
+        await expect(page.locator('.links a.primary')).toHaveAttribute('href', landing)
+      } else await expect(github).toContainText(/private|privado/)
     }
   })
 }
