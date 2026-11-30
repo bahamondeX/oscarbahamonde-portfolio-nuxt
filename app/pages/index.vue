@@ -3,6 +3,9 @@ import { ArrowUpRight, ArrowRight, ArrowDown, Mic2, Trophy, GraduationCap, Calen
 const { t, locale } = useI18n()
 const head = useLocaleHead()
 const assistant = useAssistantPanel()
+const portraitSources = '/images/portrait-400.avif 400w, /images/portrait-720.avif 720w, /images/portrait-1040.avif 1040w'
+const portraitSizes = '(max-width: 700px) 88vw, (max-width: 1023px) 44vw, 520px'
+useHead({ link: [{ rel: 'preload', as: 'image', type: 'image/avif', imagesrcset: portraitSources, imagesizes: portraitSizes, fetchpriority: 'high' }] })
 useHead(() => ({ htmlAttrs: head.value.htmlAttrs, link: head.value.link, meta: head.value.meta }))
 useSeoMeta({ title: () => t('seo.title'), description: () => t('seo.description'), ogTitle: () => t('seo.title'), ogDescription: () => t('seo.description'), ogType: 'website', ogImage: 'https://oscarbahamonde.com/images/og.png', twitterImage: 'https://oscarbahamonde.com/images/og.png', twitterCard: 'summary_large_image' })
 useHead({ script: [{ type: 'application/ld+json', innerHTML: JSON.stringify({ '@context': 'https://schema.org', '@graph': [
@@ -26,7 +29,10 @@ function openChat(service?: string) { assistant.open(service) }
         </div>
         <div class="hero-visual">
           <div class="portrait-halo" aria-hidden="true" /><div class="portrait-ring" aria-hidden="true" />
-          <figure class="hero-portrait"><NuxtPicture src="/images/oscar-portrait.jpg" :alt="t('hero.photo')" width="620" height="760" sizes="88vw md:44vw lg:520px" format="avif,webp" :quality="60" fit="cover" :preload="{ fetchPriority: 'high' }" loading="eager" :img-attrs="{ fetchpriority: 'high', decoding: 'async' }" /><figcaption><span class="mono">{{ t('hero.pill') }}</span><span>{{ t('hero.caption') }}</span></figcaption></figure>
+          <figure class="hero-portrait"><picture>
+          <source type="image/avif" :srcset="portraitSources" :sizes="portraitSizes">
+          <img src="/images/portrait-720.webp" :alt="t('hero.photo')" width="620" height="760" loading="eager" fetchpriority="high" decoding="async">
+          </picture><figcaption><span class="mono">{{ t('hero.pill') }}</span><span>{{ t('hero.caption') }}</span></figcaption></figure>
           <div class="hero-signal" aria-hidden="true"><Sparkles :size="17" /><span>SOFTWARE<br><strong>WITH PURPOSE.</strong></span></div>
           <span class="hero-coordinate mono" aria-hidden="true">LIMA, PE ↗ WORLDWIDE</span>
         </div>
