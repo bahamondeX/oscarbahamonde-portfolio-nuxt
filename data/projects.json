@@ -45,7 +45,7 @@
     "id": "connectivity",
     "name": "Connectivity Copilot",
     "demo": "https://connectivity.oscarbahamonde.com",
-    "repo": null,
+    "repo": "https://github.com/bahamondeX/connectivity-copilot",
     "image": "/projects/connectivity/connectivity-cover.svg",
     "mark": "/projects/connectivity/connectivity-mark.svg",
     "stack": [
@@ -81,13 +81,14 @@
       "en": "Diagnostics bring together distributed probes and Lighthouse measurements for verified domains."
     },
     "coverEs": null,
-    "featured": true
+    "featured": true,
+    "repoPrivate": true
   },
   {
     "id": "voz",
     "name": "Voz Studio",
     "demo": "https://voz.oscarbahamonde.com/panel/",
-    "repo": null,
+    "repo": "https://github.com/bahamondeX/voz-saas",
     "image": "/projects/voz/voz-cover.webp",
     "mark": "/projects/voz/favicon-voz.svg",
     "stack": [
@@ -123,7 +124,8 @@
       "en": "22 catalog integrations: 8 Google Workspace and 14 business apps. 6 more are announced. Connection depends on workspace permissions. In the lab, authenticated Studio validated 22 end-to-end reads. In Shopify, for example, it read a test order and kept the refund as a draft."
     },
     "coverEs": null,
-    "featured": true
+    "featured": true,
+    "repoPrivate": true
   },
   {
     "id": "cauce",
@@ -166,7 +168,8 @@
     },
     "coverEs": "/projects/cauce/cauce-cover-es.png",
     "dockerHub": "https://hub.docker.com/r/obahamondev/cauce/tags",
-    "featured": true
+    "featured": true,
+    "article": "https://medium.com/@obahamonde/el-future-de-11-kb-que-encontramos-al-medir-cauce-contra-nginx-177810c52110"
   },
   {
     "id": "ob-auth",

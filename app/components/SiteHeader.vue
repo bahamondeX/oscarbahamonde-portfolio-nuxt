@@ -24,9 +24,9 @@ function changeTheme() {
       <a class="icon-button" href="https://linkedin.com/in/obahamondem/" aria-label="LinkedIn" title="LinkedIn"><Linkedin :size="18" /></a>
       <a class="icon-button" href="mailto:oscar.bahamonde.dev@gmail.com" :aria-label="locale === 'es' ? 'Correo de Oscar' : 'Email Oscar'" :title="locale === 'es' ? 'Correo' : 'Email'"><Mail :size="18" /></a>
       <a class="icon-button" href="https://medium.com/@obahamonde" aria-label="Medium" title="Medium"><BookOpen :size="18" /></a>
-      <button class="icon-button header-chat" :aria-label="locale === 'es' ? 'Hablar con el asistente' : 'Talk to the assistant'" aria-controls="oscar-assistant-panel" :aria-expanded="assistant.isOpen.value" @click="assistant.open()"><Bot :size="19"/></button>
     </div>
     <div class="header-actions">
+      <button class="icon-button header-chat" :aria-label="locale === 'es' ? 'Hablar con el asistente' : 'Talk to the assistant'" aria-controls="oscar-assistant-panel" :aria-expanded="assistant.isOpen.value" @click="assistant.open()"><Bot :size="19"/></button>
       <a class="icon-button language-button" :href="switchLocalePath(nextLocale.code)" :hreflang="nextLocale.code" :aria-label="`${t('nav.language')} · ${locale.toUpperCase()}`" @click.prevent="setLocale(nextLocale.code)"><Languages :size="16" /><span>{{ locale.toUpperCase() }}</span></a>
       <button class="icon-button theme-button" :aria-label="t('nav.theme')" @click="changeTheme"><Sun class="sun-icon" :size="18" /><Moon class="moon-icon" :size="18" /></button>
     </div>

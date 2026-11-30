@@ -3,7 +3,7 @@ import { ArrowUpRight, ArrowLeft, BookOpen, Github } from 'lucide-vue-next'
 import projects from '../../../data/projects.json'
 
 const route = useRoute()
-const { locale } = useI18n()
+const { locale, t } = useI18n()
 const head = useLocaleHead()
 const lang = computed(() => locale.value === 'en' ? 'en' : 'es')
 const project = computed(() => projects.find(p => p.id === route.params.slug && 'featured' in p && p.featured))
@@ -34,8 +34,9 @@ useSeoMeta({
     <p v-if="card.proof" class="scope">{{ card.proof[lang] }}</p>
     <div class="links">
       <a v-if="card.demo" :href="card.demo" class="button primary">{{ lang === 'es' ? 'Abrir proyecto' : 'Open project' }} <ArrowUpRight :size="16" aria-hidden="true" /></a>
-      <a v-if="card.repo" :href="card.repo" class="button"><Github :size="16" aria-hidden="true" /> GitHub</a>
+      <a v-if="card.repo" :href="card.repo" class="button"><Github :size="16" aria-hidden="true" /> {{ 'repoPrivate' in card && card.repoPrivate ? t('career.privateRepo') : 'GitHub' }}</a>
       <a v-if="'dockerHub' in card && card.dockerHub" :href="card.dockerHub" class="button">Docker Hub <ArrowUpRight :size="16" aria-hidden="true" /></a>
+      <a v-if="'article' in card && card.article" :href="card.article" class="button">{{ t('career.medium') }} <ArrowUpRight :size="16" aria-hidden="true" /></a>
       <a v-if="card.brochure" :href="card.brochure[lang]" class="button"><BookOpen :size="16" aria-hidden="true" /> {{ lang === 'es' ? 'Folleto PDF' : 'PDF brochure' }}</a>
     </div>
     <img :src="cover" :alt="card.imageAlt[lang]" class="project-cover" width="1200" :height="card.id === 'ob-auth' ? 480 : 630" loading="eager" decoding="async">

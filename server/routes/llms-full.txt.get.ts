@@ -21,7 +21,7 @@ export default defineCachedEventHandler(async event => {
     '## Booking', 'S/20 · 30 minutes · Google Meet. Monday–Friday 09:00–13:00 and 14:00–17:00, America/Lima. A slot is held for 15 minutes; only verified MercadoPago payment confirms the appointment.',
     '- https://oscarbahamonde.com/es#contact', '- https://oscarbahamonde.com/en#contact', '',
     '## Sections', ...['es', 'en'].flatMap(lang => ['home', 'bio', 'experience', 'skills', 'projects', 'certifications', 'contact', 'blog'].map(section => `- https://oscarbahamonde.com/${lang}#${section}`)), '',
-    '## Profiles', '- https://github.com/bahamondex', '- https://github.com/obahamonde', '- https://linkedin.com/in/obahamondem/', '- https://medium.com/@obahamonde', '- mailto:oscar.bahamonde.dev@gmail.com', '',
+    '## Résumés and video','- https://oscarbahamonde.com/es#cv','- https://oscarbahamonde.com/en#cv','- https://www.youtube.com/watch?v=oLf1mgsvFYA','','## Profiles', '- https://github.com/bahamondex', '- https://github.com/obahamonde', '- https://linkedin.com/in/obahamondem/', '- https://medium.com/@obahamonde', '- mailto:oscar.bahamonde.dev@gmail.com', '',
     '## Article excerpts', ...posts.flatMap(p => [
       `### ${p.title}`, `${p.date.slice(0, 10)} · ${p.language.toUpperCase()}${p.readingMinutes ? ` · ${p.readingMinutes} min` : ''}`,
       p.excerpt, `- https://oscarbahamonde.com/es/blog/${p.slug}`, `- https://oscarbahamonde.com/en/blog/${p.slug}`, `- Medium: ${p.mediumUrl}`, `- Original publication: ${p.url}`, '',

@@ -35,8 +35,8 @@ for (const locale of ['es', 'en']) {
       await expect(page.locator('.header-socials a')).toHaveCount(5)
       await fitsViewport(page)
       await page.screenshot({ path: info.outputPath(`${locale}-${theme}-hero.png`) })
-      await page.locator('.atlas-actions a[href="#cauce-case"]').click()
-      await expect(page).toHaveURL(/#cauce-case$/)
+      await page.locator('.atlas-actions a[href="#projects"]').click()
+      await expect(page).toHaveURL(/#projects$/)
       await expect(page.locator('#cauce-case table')).toContainText('NGINX')
       await fitsViewport(page)
       expect(errors).toEqual([])
@@ -116,7 +116,10 @@ test('Medium pagination retains first page and exposes article metadata', async 
   await expect(articles).toHaveCount(6)
   const first = await articles.first().locator('h3').innerText()
   for (let next = 2; next <= feed.pages; next++) {
-    await page.getByRole('button', { name: 'Cargar más artículos' }).click()
+    const loadMore = page.getByRole('button', { name: 'Cargar más artículos' })
+    await loadMore.scrollIntoViewIfNeeded()
+    await expect(loadMore).toBeEnabled()
+    await loadMore.click()
     await expect(articles).toHaveCount(Math.min(next * 6, feed.total))
   }
   await expect(articles.first().locator('h3')).toHaveText(first)
@@ -124,3 +127,36 @@ test('Medium pagination retains first page and exposes article metadata', async 
   for (const language of await articles.evaluateAll(elements => elements.map(el => el.getAttribute('lang')))) expect(['es', 'en']).toContain(language)
   await fitsViewport(page)
 })
+
+
+for (const locale of ['es', 'en']) {
+  test(`${locale}: CV, article, project sources and click-to-watch video`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 740 })
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    await page.goto(`/${locale}`)
+    await page.locator('.atlas-actions a[href="#cv"]').click()
+    await expect(page).toHaveURL(/#cv$/)
+    for (const file of ['Professional', 'ATS']) {
+      const anchor = page.locator(`#cv a[href$="_${file}_2026.pdf"]`)
+      await anchor.click({ trial: true })
+      const response = await page.request.get(await anchor.getAttribute('href') as string)
+      expect(response.ok()).toBeTruthy()
+      expect(response.headers()['content-type']).toContain('application/pdf')
+      expect((await response.body()).subarray(0, 5).toString()).toBe('%PDF-')
+    }
+    const video = page.locator('.career-video')
+    await video.locator('a').click({ trial: true })
+    await expect(video.locator('a')).toHaveAttribute('href', 'https://www.youtube.com/watch?v=oLf1mgsvFYA')
+    await expect(video.locator('img')).toBeVisible()
+    await expect.poll(() => video.locator('img').evaluate(img => (img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0)
+    expect(await page.locator('iframe[src*="youtube"]').count()).toBe(0)
+    await fitsViewport(page)
+    for (const [slug, repo] of [['cauce', 'cauce'], ['voz', 'voz-saas'], ['connectivity', 'connectivity-copilot']]) {
+      await page.goto(`/${locale}/projects/${slug}`)
+      const github = page.locator(`.links a[href="https://github.com/bahamondeX/${repo}"]`)
+      await expect(github).toBeVisible()
+      if (slug === 'cauce') await expect(page.locator('.links a[href^="https://medium.com"]')).toBeVisible()
+      else await expect(github).toContainText(/private|privado/)
+    }
+  })
+}

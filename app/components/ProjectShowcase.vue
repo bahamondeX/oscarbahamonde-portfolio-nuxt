@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ArrowUpRight, BookOpen, Github } from 'lucide-vue-next'
 import projects from '../../data/projects.json'
-const { locale } = useI18n()
+const { locale, t } = useI18n()
 const lang = computed(() => locale.value === 'en' ? 'en' : 'es')
 const featured = projects.filter(project => 'featured' in project && project.featured)
 const additional = projects.filter(project => !('featured' in project && project.featured))
@@ -23,8 +23,9 @@ const additional = projects.filter(project => !('featured' in project && project
           <div class="project-links">
             <a v-if="project.demo" class="principal" :href="project.demo" target="_blank" rel="noopener noreferrer">{{ lang === 'es' ? 'Abrir producto' : 'Open product' }} <ArrowUpRight :size="14" aria-hidden="true" /></a>
             <NuxtLink :class="{ principal: !project.demo }" :to="'/' + lang + '/projects/' + project.id">{{ lang === 'es' ? 'Ver caso' : 'View case' }} <ArrowUpRight :size="14" aria-hidden="true" /></NuxtLink>
-            <a v-if="project.repo" :href="project.repo" target="_blank" rel="noopener noreferrer"><Github :size="15" aria-hidden="true" /> GitHub</a>
+            <a v-if="project.repo" :href="project.repo" target="_blank" rel="noopener noreferrer"><Github :size="15" aria-hidden="true" /> {{ 'repoPrivate' in project && project.repoPrivate ? t('career.privateRepo') : 'GitHub' }}</a>
             <a v-if="'dockerHub' in project && project.dockerHub" :href="project.dockerHub" target="_blank" rel="noopener noreferrer">Docker Hub <ArrowUpRight :size="14" aria-hidden="true" /></a>
+            <a v-if="'article' in project && project.article" :href="project.article" target="_blank" rel="noopener noreferrer">{{ t('career.medium') }} <ArrowUpRight :size="14" aria-hidden="true" /></a>
             <a v-if="project.brochure" :href="project.brochure[lang]" target="_blank" rel="noopener noreferrer" :aria-label="`${lang === 'es' ? 'Folleto PDF' : 'Brochure PDF'} · ${project.name}`"><BookOpen :size="15" aria-hidden="true" /> {{ lang === 'es' ? 'Folleto' : 'Brochure' }} <span class="file-type">PDF</span></a>
           </div>
         </div>
@@ -32,7 +33,7 @@ const additional = projects.filter(project => !('featured' in project && project
     </div>
     <details class="additional" data-reveal>
       <summary>{{ lang === 'es' ? 'Más proyectos de código abierto' : 'More open-source projects' }}</summary>
-      <ul><li v-for="project in additional" :key="project.id"><a :href="project.repo || project.source" target="_blank" rel="noopener noreferrer">{{ project.name }} <ArrowUpRight :size="14" aria-hidden="true" /></a><span>{{ project.description[lang] }} · {{ project.proof?.[lang] }}</span></li></ul>
+      <ul><li v-for="project in additional" :key="project.id"><a :href="project.repo || project.source" target="_blank" rel="noopener noreferrer">{{ project.name }} · GitHub <ArrowUpRight :size="14" aria-hidden="true" /></a><span>{{ project.description[lang] }} · {{ project.proof?.[lang] }}</span></li></ul>
     </details>
   </div>
 </template>

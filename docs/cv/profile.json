@@ -1,0 +1,94 @@
+{
+  "name": "Oscar Martin Bahamonde Muñoz",
+  "title": "AI Engineer | Forward Deployed Engineer",
+  "profile": "Engineer with 10+ years across software, data platforms, cloud operations and customer-facing technical work. I build RAG and agent workflows, integrate them with existing systems, and bring them into production with observability and operational controls. My background in presales and consulting helps me translate stakeholder needs into a scoped solution and measurable acceptance criteria.",
+  "skills": [
+    "Applied AI: RAG, LLM APIs, embeddings, vector search, tool calling, MCP, evaluation, PostgreSQL/pgvector, Milvus and FAISS.",
+    "Backend and data: Python, FastAPI, SQL, PySpark, ETL/ELT, RabbitMQ, TypeScript, Vue/Nuxt, S3, Glue, Athena and DynamoDB.",
+    "Cloud and delivery: AWS (Bedrock, SageMaker, Lambda, EKS, CDK, Cognito), GCP, Kubernetes, Docker, Terraform, GitOps, OpenTelemetry and OAuth 2.0.",
+    "Languages: Spanish (native), English (working proficiency)."
+  ],
+  "roles": [
+    {
+      "heading": "DYNATA | Site Reliability Engineer | Jan 2025 - Mar 2026",
+      "bullets": [
+        "Maintained 30+ production AWS EKS clusters; introduced Karpenter GPU autoscaling and improved resource utilization by 40%.",
+        "Built TeamCity / Kotlin DSL pipelines with GitLab webhooks and GitOps workflows, reducing deployment time by 75%.",
+        "Implemented OpenTelemetry observability, reducing MTTR by 50%; automated Terraform/Ansible provisioning, saving 150 engineering hours/month."
+      ]
+    },
+    {
+      "heading": "GLOBANT | Senior Data Engineer | Sep 2023 - Dec 2024",
+      "bullets": [
+        "Engineered RAG-powered developer onboarding using Sphinx and PostgreSQL/pgvector, reducing onboarding time by 80%; automated Python UI testing, cutting test creation effort by 60%.",
+        "Designed AWS data pipelines for Disney using CDK, Kinesis, S3, DynamoDB and Redshift; reduced processing latency by 25%.",
+        "Built enterprise conversational AI and secure RAG integrations with Dialogflow, Cognito and Microsoft SSO, automating 30+ workflows and improving document retrieval efficiency by 25%.",
+        "Developed SageMaker, Glue, Lambda and Step Functions ML pipelines, reducing model training time by 40%."
+      ]
+    },
+    {
+      "heading": "PRONTI AI | Backend Engineer | Jan 2023 - Mar 2023",
+      "bullets": [
+        "Migrated an AI virtual try-on platform from Flask to FastAPI, integrating PostgreSQL and Milvus vector database services.",
+        "Designed RabbitMQ / Firebase Realtime Database async pipelines for parallel AI image generation; deployed containerized services on GCP Kubernetes and Cloud Functions."
+      ]
+    },
+    {
+      "heading": "IN PLAIN ENGLISH | Freelance Technical Writer (Part-time) | Jun 2023 - Nov 2024",
+      "bullets": [
+        "Published technical articles covering Python, AI and JavaScript for the international developer community."
+      ]
+    },
+    {
+      "heading": "INDEPENDENT | Freelance Software Consultant | Jul 2022 - Jan 2023",
+      "bullets": [
+        "Delivered client-facing consulting work across backend development, cloud solutions and security-oriented systems."
+      ]
+    },
+    {
+      "heading": "BLUETAB (IBM) | Data Developer | Jan 2022 - Jul 2022",
+      "bullets": [
+        "Built PySpark/Python pipelines for financial reporting and participated in AWS data-platform modernization."
+      ]
+    },
+    {
+      "heading": "INDRA | Big Data Developer | Mar 2021 - Dec 2021",
+      "bullets": [
+        "Developed banking/insurance data pipelines using Python, PySpark, Hadoop, SQL, S3, Athena and Redshift."
+      ]
+    }
+  ],
+  "earlier": "Telefónica — Presales Engineer (Jul 2017 - Oct 2020); COTENER — Account Manager (Jan - Jul 2017); Huawei — Service Sales Engineer (Jan 2014 - Oct 2016); OSC Top Solutions Group — NOC Engineer (Dec 2012 - Jun 2013); Telefónica — Engineering Trainee (Feb - Dec 2011).",
+  "projects": [
+    {
+      "name": "Voz Studio",
+      "label": "Voice AI and business workflow integration",
+      "href": "https://oscarbahamonde.com/en/projects/voz",
+      "body": "Built a multi-tenant voice agent platform around ElevenLabs, Twilio, Nuxt and FastAPI. The catalog contains 22 integrations; live access depends on workspace permissions. The platform separates reads from actions requiring approval."
+    },
+    {
+      "name": "Aegis AI",
+      "label": "AI-assisted vulnerability intelligence",
+      "href": "https://github.com/bahamondeX/aegis-ai",
+      "body": "Built a Bedrock-assisted workflow for vulnerability evidence over an AWS data lakehouse (Iceberg and Athena), with a relationship graph and interactive demo."
+    },
+    {
+      "name": "Cauce",
+      "label": "Open-source Rust reverse proxy",
+      "href": "https://github.com/bahamondeX/cauce",
+      "body": "Built and profiled a Rust reverse proxy. In a paired Colima ARM64 HTTPS benchmark at 100 TLS connections, Cauce used 16.93 µs CPU/GET versus 22.08 µs for NGINX 1.30.8. Published a reproducible scope and wrote about the allocation bottleneck on Medium."
+    },
+    {
+      "name": "Quipubase and aiofauna",
+      "label": "Open-source data and backend tooling",
+      "href": "https://github.com/bahamondeX/quipubase",
+      "body": "Built a schema-driven storage API with vector search and subscriptions, and an asynchronous Python backend framework with a serverless deployment path."
+    }
+  ],
+  "education": [
+    "Pontificia Universidad Católica del Perú (PUCP) | Telecommunications Engineering | 2007 - 2013",
+    "INICTEL-UNI | Postgraduate Diploma in ICT Project Management (PMI approach) | 2018"
+  ],
+  "certifications": "Cisco Ethical Hacker, Python Essentials 1 & 2 (2025); Talently Hadoop and Scikit-learn (2024); CertiProf Business Intelligence Foundation (2023); AWS Solutions Architect Associate (listed 2021); Microsoft AZ-900 Azure Fundamentals (2021); IBM Principles of Reactive Architecture (2021); Fortinet Network Security Associate (2020); PeopleCert ITIL Foundation (2019).",
+  "community": "Open-source contributor: Aiolibs issue triage and Comunidad IoT Perú. Technical writing for In Plain English. AWS User Group Perú speaker (2023); winner of an AWS-sponsored hackathon in Peru with 50+ teams."
+}

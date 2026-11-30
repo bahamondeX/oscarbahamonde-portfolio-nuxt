@@ -11,7 +11,7 @@ const { t } = useI18n()
         <p>{{ t('bench.problem') }}</p>
         <p>{{ t('bench.decision') }}</p>
         <nav class="case-links" :aria-label="t('bench.sources')">
-          <a href="https://medium.com/@obahamonde/el-future-de-11-kb-que-encontramos-al-medir-cauce-contra-nginx-177810c52110">Medium</a><a href="https://github.com/bahamondeX/cauce">GitHub</a><a href="https://hub.docker.com/r/obahamondev/cauce/tags">Docker Hub</a>
+          <a href="https://medium.com/@obahamonde/el-future-de-11-kb-que-encontramos-al-medir-cauce-contra-nginx-177810c52110">{{ t('career.medium') }}</a><a href="https://github.com/bahamondeX/cauce">GitHub</a><a href="https://hub.docker.com/r/obahamondev/cauce/tags">Docker Hub</a>
         </nav>
       </div>
       <div class="case-results">

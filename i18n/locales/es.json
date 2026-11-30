@@ -32,8 +32,8 @@
     "optional": "opcional"
   },
   "seo": {
-    "title": "Oscar Bahamonde | Ingeniería de sistemas de IA",
-    "description": "Ingeniería de sistemas agénticos, plataformas de datos y observabilidad. Portafolio de Oscar Bahamonde con proyectos, código y evidencia técnica."
+    "title": "Oscar Bahamonde | AI Engineer & Forward Deployed Engineer",
+    "description": "Construyo agentes de IA, plataformas de datos y servicios de producción. Portafolio de Óscar Bahamonde: proyectos, resultados técnicos y CV."
   },
   "hero": {
     "eyebrow": "OSCAR BAHAMONDE · AI SYSTEMS ENGINEER",
@@ -50,10 +50,10 @@
   },
   "bio": {
     "eyebrow": "01 / UN POCO SOBRE MÍ",
-    "title": "Curioso por naturaleza.",
-    "accent": "Ingeniero por vocación.",
-    "body": "Soy Oscar. Ingeniero de software, datos e inteligencia artificial. Me muevo entre la profundidad técnica y la visión de producto: del primer prototipo a la infraestructura que lo sostiene.",
-    "body2": "He trabajado con equipos globales en backend, datos y confiabilidad. Hoy ayudo a convertir necesidades de negocio en tecnología útil y mantenible.",
+    "title": "IA que se integra.",
+    "accent": "Sistemas que se pueden operar.",
+    "body": "Soy Óscar. He trabajado en IA aplicada, datos y confiabilidad: desde onboarding con RAG en Globant hasta operar más de 30 clústeres EKS en Dynata.",
+    "body2": "Me gusta trabajar cerca de quienes usan el sistema. Defino el flujo con ellos, integro sus datos y herramientas, y compruebo que el resultado se pueda medir y operar.",
     "achievement1": "Primer puesto de ingreso a la PUCP",
     "detail1": "Computación general · 2007",
     "achievement2": "Ganador del hackathon AWS User Group Perú",
@@ -65,7 +65,7 @@
     "eyebrow": "02 / EXPERIENCIA",
     "title": "Del código",
     "accent": "a producción.",
-    "intro": "Backend, plataformas de datos y confiabilidad en equipos globales.",
+    "intro": "RAG, datos y operación en producción. Resultados de mi trabajo en equipos globales.",
     "dynata": "Infraestructura Kubernetes en AWS, automatización de despliegues y observabilidad de sistemas en producción.",
     "globant": "Plataformas de datos e IA aplicada, pipelines en AWS y soluciones para equipos empresariales.",
     "pronti": "Migración de Flask a FastAPI e integración de Milvus, RabbitMQ y Firebase para una plataforma de moda con IA.",
@@ -167,7 +167,7 @@
     "eyebrow": "08 / EMPECEMOS UNA CONVERSACIÓN",
     "title": "Tu próxima idea",
     "accent": "empieza aquí.",
-    "intro": "Cuéntame qué quieres construir o reserva una sesión para resolver una duda concreta.",
+    "intro": "Si estás contratando un AI Engineer o Forward Deployed Engineer, escríbeme directamente. Para una consulta técnica, también puedes reservar una sesión.",
     "chat": "Hablemos de tu proyecto",
     "meeting": "Una conversación. Un siguiente paso.",
     "duration": "30 minutos · Google Meet",
@@ -238,8 +238,8 @@
   },
   "map": {
     "title": "Mapa del ecosistema",
-    "role": "Ingeniería de IA e infraestructura",
-    "intro": "Construyo sistemas de voz, observabilidad y redes. Mi trabajo empieza donde una idea tiene que responder bajo carga.",
+    "role": "AI ENGINEER / FORWARD DEPLOYED ENGINEER",
+    "intro": "Construyo agentes de IA y plataformas de datos que se integran con sistemas reales. Trabajo con equipos de negocio y de ingeniería para definir el problema, validar el flujo y llevarlo a producción.",
     "case": "Ver caso Cauce"
   },
   "bench": {
@@ -255,5 +255,21 @@
     "releaseLabel": "Release v0.10.0",
     "release": "Imagen pública para Linux ARM64 y AMD64. La candidata del benchmark quedó en el laboratorio.",
     "sources": "Fuentes del caso"
+  },
+  "career": {
+    "cv": "Ver CV",
+    "heading": "CV en inglés",
+    "professional": "CV profesional",
+    "ats": "CV para ATS",
+    "email": "Conversemos por correo",
+    "proof": "Resultados seleccionados",
+    "onboarding": "menos tiempo de onboarding con RAG · Globant",
+    "eks": "clústeres EKS en producción · Dynata",
+    "presales": "Ingeniería de preventa",
+    "video": "Ver en YouTube",
+    "media": "Video · En español",
+    "videoSummary": "Qué conviene seguir haciendo bien cuando la IA acelera la entrega: entender el sistema, medirlo y saber operarlo.",
+    "medium": "Leer el artículo en Medium",
+    "privateRepo": "GitHub (privado)"
   }
 }

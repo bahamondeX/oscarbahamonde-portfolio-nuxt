@@ -4,6 +4,8 @@ const { locale } = useI18n(), localePath = useLocalePath(), localeTag = useLocal
 const { data, status, error, refresh } = await useFetch('/api/blog', { query: { page } })
 type Post = NonNullable<typeof data.value>['items'][number]
 const posts = ref<Post[]>([])
+const hydrated = ref(false)
+onMounted(() => { hydrated.value = true })
 watch(data, value => { if (value) posts.value = [...new Map([...posts.value, ...value.items].map(p => [p.id, p])).values()] }, { immediate: true })
 const es = computed(() => locale.value === 'es')
 const date = (value: string) => new Intl.DateTimeFormat(localeTag.value, { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date(value))
@@ -28,7 +30,7 @@ const date = (value: string) => new Intl.DateTimeFormat(localeTag.value, { dateS
     <div class="feed-footer">
       <p v-if="data?.stale" class="fineprint">{{ es ? 'Última copia disponible del feed.' : 'Last available feed snapshot.' }}</p>
       <p v-if="error" role="alert">{{ es ? 'No se pudo cargar esta página.' : 'This page could not be loaded.' }} <button class="text-link" @click="refresh()">{{ es ? 'Reintentar' : 'Retry' }}</button></p>
-      <button v-if="data && page < data.pages" class="button" :disabled="status==='pending'" @click="page++">{{ es ? 'Cargar más artículos' : 'Load more articles' }}<ArrowDown :size="16" /></button>
+      <button v-if="data && page < data.pages" class="button" :disabled="!hydrated || status==='pending'" @click="page++">{{ es ? 'Cargar más artículos' : 'Load more articles' }}<ArrowDown :size="16" /></button>
       <p v-if="data" class="fineprint">{{ posts.length }} / {{ data.total }} · {{ es ? 'Artículos disponibles en el RSS' : 'Articles available in the RSS' }}</p>
     </div>
   </div>

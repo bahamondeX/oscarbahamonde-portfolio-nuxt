@@ -100,13 +100,14 @@ body{overflow-x:clip}h1,h2{text-wrap:balance}.topbar{background:color-mix(in srg
   .atlas-intro { margin:1rem 0 }
   .atlas-actions { gap:.2rem .85rem }
   .atlas-actions .button { padding:.6rem .85rem }
-  .topbar .header-socials { height:44px; padding-inline:0 }
-  .topbar .header-socials .icon-button, .topbar .icon-button { min-width:44px; min-height:44px }
+  .topbar .header-socials { display:none }
+  .topbar-inner { height:62px; padding-block:0; gap:5px }
+  .topbar .icon-button { min-width:44px; min-height:44px }
   .header-chat { display:inline-flex }
   body:has(.header-chat) .assistant-launcher,body:has(.header-chat) .assistant-greeting { display:none }
-  .dock-wrap { position:sticky; top:100px; left:auto; z-index:35; transform:none; width:100%; max-width:none; border-bottom:1px solid var(--line); background:var(--bg) }
+  .dock-wrap { position:sticky; top:63px; left:auto; z-index:35; transform:none; width:100%; max-width:none; border-bottom:1px solid var(--line); background:var(--bg) }
   .dock { justify-content:safe center; overflow-x:auto; padding:2px .4rem; gap:2px; border:0; border-radius:0; box-shadow:none }
-  html { scroll-padding-top:158px }
+  html { scroll-padding-top:120px }
   .dock-item { flex:none; width:44px }
   .dock-link[class*="dock-"] { width:44px; height:44px; border:0; background:none }
   .dock-dot { display:none }

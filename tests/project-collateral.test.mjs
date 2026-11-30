@@ -17,10 +17,11 @@ test('Cauce advertises the public Docker image and a single bilingual brief', ()
   assert.match(cauce.proof.es, /v0\.10\.0.*ARM64 y AMD64/)
 })
 
-test('Voz directs readers to the public Studio rather than the private repository', () => {
+test('Voz preserves the public Studio and names its private repository', () => {
   const voz = projects.find(p => p.id === 'voz')
   assert.equal(voz.demo, 'https://voz.oscarbahamonde.com/panel/')
-  assert.equal(voz.repo, null)
+  assert.equal(voz.repo, "https://github.com/bahamondeX/voz-saas")
+  assert.equal(voz.repoPrivate, true)
   assert.notEqual(voz.brochure.es, voz.brochure.en)
   for (const lang of ['es', 'en']) {
     const pdf = readBrochure(voz.brochure[lang])

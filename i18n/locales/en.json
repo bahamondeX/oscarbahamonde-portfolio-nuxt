@@ -32,8 +32,8 @@
     "optional": "optional"
   },
   "seo": {
-    "title": "Oscar Bahamonde | AI Systems Engineering",
-    "description": "Agentic systems, data platforms, and observability. Explore Oscar Bahamonde’s portfolio, code, and technical evidence."
+    "title": "Oscar Bahamonde | AI Engineer & Forward Deployed Engineer",
+    "description": "I build AI agents, data platforms and production services. Explore Oscar Bahamonde’s projects, engineering results and résumé."
   },
   "hero": {
     "eyebrow": "OSCAR BAHAMONDE · AI SYSTEMS ENGINEER",
@@ -50,10 +50,10 @@
   },
   "bio": {
     "eyebrow": "01 / A LITTLE ABOUT ME",
-    "title": "Curious by nature.",
-    "accent": "An engineer at heart.",
-    "body": "I’m Oscar, a software, data and artificial intelligence engineer. I work at the intersection of technical depth and product thinking, from the first prototype to the infrastructure behind it.",
-    "body2": "I’ve worked with global teams in backend, data and reliability. Today I help turn business needs into useful, maintainable technology.",
+    "title": "AI that integrates.",
+    "accent": "Systems teams can run.",
+    "body": "I’m Oscar. My work spans applied AI, data and reliability, from RAG-powered onboarding at Globant to operating 30+ EKS clusters at Dynata.",
+    "body2": "I like working close to the people who use the system. I map the workflow with them, integrate their data and tools, and verify that the result can be measured and operated.",
     "achievement1": "First place in PUCP admissions",
     "detail1": "General computing · 2007",
     "achievement2": "AWS User Group Peru hackathon winner",
@@ -65,7 +65,7 @@
     "eyebrow": "02 / EXPERIENCE",
     "title": "From code",
     "accent": "to production.",
-    "intro": "Backend, data platforms and reliability with global teams.",
+    "intro": "RAG, data and production operations. Results from my work with global teams.",
     "dynata": "Kubernetes infrastructure on AWS, deployment automation and observability for production systems.",
     "globant": "Data platforms and applied AI, AWS pipelines and solutions for enterprise teams.",
     "pronti": "Migration from Flask to FastAPI and integration of Milvus, RabbitMQ and Firebase for an AI fashion platform.",
@@ -167,7 +167,7 @@
     "eyebrow": "08 / START A CONVERSATION",
     "title": "Your next idea",
     "accent": "starts here.",
-    "intro": "Tell me what you want to build, or book a session to work through a specific question.",
+    "intro": "Hiring an AI Engineer or Forward Deployed Engineer? Email me directly. You can also book a session for a technical consultation.",
     "chat": "Let’s talk about your project",
     "meeting": "One conversation. A next step.",
     "duration": "30 minutes · Google Meet",
@@ -238,8 +238,8 @@
   },
   "map": {
     "title": "Ecosystem map",
-    "role": "AI & infrastructure engineering",
-    "intro": "I build voice, observability and networking systems. My work starts where an idea has to hold up under load.",
+    "role": "AI ENGINEER / FORWARD DEPLOYED ENGINEER",
+    "intro": "I build AI agents and data platforms that integrate with real systems. I work with business and engineering teams to define the problem, validate the workflow and ship it to production.",
     "case": "Read the Cauce case"
   },
   "bench": {
@@ -255,5 +255,21 @@
     "releaseLabel": "Release v0.10.0",
     "release": "Public image for Linux ARM64 and AMD64. The benchmark candidate stayed in the lab.",
     "sources": "Case sources"
+  },
+  "career": {
+    "cv": "View résumé",
+    "heading": "Résumé downloads",
+    "professional": "Professional résumé",
+    "ats": "ATS-friendly résumé",
+    "email": "Email me",
+    "proof": "Selected results",
+    "onboarding": "less onboarding time with RAG · Globant",
+    "eks": "production EKS clusters · Dynata",
+    "presales": "Presales engineering",
+    "video": "Watch on YouTube",
+    "media": "Video · In Spanish",
+    "videoSummary": "What still matters when AI speeds up delivery: understanding the system, measuring it, and knowing how to run it.",
+    "medium": "Read the article on Medium",
+    "privateRepo": "GitHub (private)"
   }
 }
