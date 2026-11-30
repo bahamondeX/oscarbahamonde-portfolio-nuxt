@@ -1,0 +1,6 @@
+{
+  "primaryTargetRole": "Forward Deployed Engineer",
+  "otherTargetRoles": ["Senior AI Engineer", "Solutions Architect"],
+  "priorRemoteWorkWithUsTeams": true,
+  "base": {"city": "Lima", "country": "Peru", "timezone": "America/Lima", "utcOffset": "UTC−5"}
+}

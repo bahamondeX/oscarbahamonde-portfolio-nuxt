@@ -1,3 +1,4 @@
+import career from '../../data/public-career.json' with { type: 'json' }
 import topics from '../../knowledge/portfolio-context.json' with { type: 'json' }
 import contact from '../../data/public-contact.json' with { type: 'json' }
 import type { Locale } from './knowledge.js'
@@ -20,6 +21,9 @@ export function referenceContext(query: string, locale: Locale) {
   })).filter(x => x.score).sort((a,b) => b.score - a.score).slice(0, 3)
     .map(({topic}) => ({ id: topic.id, notes: topic[locale], source: topic.source }))
   const facts: Record<string, unknown> = {}
+  if (/\b(?:fde|forward deployed|roles?|recruiter|reclutador|remot[eo]|remote|ee uu|united states|estados unidos|us team)\b/.test(normalized)) {
+    Object.assign(facts, career)
+  }
   if (/\b(?:contact|contacto|telefono|phone|whatsapp|celular|lima|ubicacion|based|live)\b/.test(normalized)) {
     Object.assign(facts, { city: 'Lima, Peru', timezone: 'America/Lima', phone: contact.phone, email: contact.email })
   }

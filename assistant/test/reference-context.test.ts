@@ -25,9 +25,11 @@ test('only useful reference notes enter the variable block, not fixed answers', 
 })
 
 test('historical pay enters context only for a direct question about that employer', () => {
-  assert.deepEqual(referenceContext("What's the FDE salary expectation after Globant?", 'en').facts, {
-    generalHiringExpectationUsdMonthly: { min: 5000, max: 8000 }, fdeStartingReferenceUsdMonthly: 6500,
-  })
+  const prospective = referenceContext("What's the FDE salary expectation after Globant?", 'en').facts
+  assert.deepEqual(prospective.generalHiringExpectationUsdMonthly, {min:5000,max:8000})
+  assert.equal(prospective.fdeStartingReferenceUsdMonthly, 6500)
+  assert.equal(prospective.primaryTargetRole, 'Forward Deployed Engineer')
+  assert.equal(prospective.globantHistoricalApproxUsdMonthly, undefined)
   assert.deepEqual(referenceContext('¿Cuánto ganaba en Globant?', 'es').facts, { globantHistoricalApproxUsdMonthly: 4000 })
   assert.equal(referenceContext('What salary did Oscar earn at every employer?', 'en').facts.globantHistoricalApproxUsdMonthly, undefined)
   assert.equal(referenceContext('Can we book a consultation for Globant?', 'en').facts.globantHistoricalApproxUsdMonthly, undefined)

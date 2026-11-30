@@ -1,4 +1,5 @@
 import { allFactRecords, type FactRecord } from './retrieval.js'
+import { requestsCode } from '../../app/utils/assistant-response-policy.mjs'
 import { sanitizePricing } from './pricing.js'
 import type { Locale } from './knowledge.js'
 
@@ -8,7 +9,7 @@ export type GroundingCorrection = { reason: string; sourceIds: string[] }
 export function renderFact(record: FactRecord, locale: Locale): string {
   const c: any = record.content, es = locale === 'es'
   if (record.type === 'service') return `**${c.title}**\n${c.scope}\n${c.delivery}\n${es ? 'Propuesta según alcance acordado.' : 'Quoted by agreed scope.'}`
-  if (record.type === 'employment') return `**${c.company} · ${c.role}**\n${date(c.start, locale)} – ${c.end ? date(c.end, locale) : c.employmentStatus === 'current' ? (es ? 'presente' : 'present') : date(null, locale)}\n${c.description || (es ? 'Descripción no verificada.' : 'Description unverified.')}`
+  if (record.type === 'employment') return `**${c.company} · ${c.role}**\n${date(c.start, locale)} – ${c.end ? date(c.end, locale) : c.employmentStatus === 'current' ? (es ? 'presente' : 'present') : date(null, locale)}`
   if (record.type === 'certification') {
     const expiry = c.expires ? new Date(`${c.expires}-01T00:00:00Z`) : null
     if (expiry) expiry.setUTCMonth(expiry.getUTCMonth() + 1)
@@ -36,8 +37,8 @@ export function groundAnswer(raw: string, locale: Locale, visitorText: string, c
   const corrections: GroundingCorrection[] = [], emitted = new Set<string>()
   const rendered: string[] = []
   const unknown = locale === 'es'
-    ? 'No tengo ese dato verificado sobre Oscar. Puedes consultar su LinkedIn o agendar una conversación desde la web.'
-    : 'I do not have that fact verified about Oscar. You can check his LinkedIn or book a conversation through the website.'
+    ? 'No tengo confirmado ese dato sobre Óscar.'
+    : 'I don’t have that detail confirmed about Oscar.'
   const put = (record: FactRecord) => {
     if (emitted.has(record.id)) return ''
     emitted.add(record.id); return renderFact(record, locale)
@@ -47,11 +48,14 @@ export function groundAnswer(raw: string, locale: Locale, visitorText: string, c
   for (const paragraph of raw.split(/\n\s*\n/)) {
     // Keep executable examples intact. Code is never used as evidence of a career/price claim.
     let factCode = false
+    // Remove meta commentary and old fallback boilerplate without appending it to good answers.
+    if (/internal reference notes|notas internas de referencia|not a public statement|no (?:es|son) una declaraci[oó]n p[uú]blica/i.test(paragraph)) continue
+    if (/^I do not have that fact verified about Oscar\./i.test(paragraph.trim())) { rendered.push(unknown); continue }
     const fences = paragraph.match(/^\s*```/gm)?.length || 0
     if (inCode || fences) {
       const biographicalCode = biographyQuery && /(?:employer|company|role|certification|credential|employment|certificacion|Oscar)/i.test(paragraph)
       if (fences % 2) inCode = !inCode
-      if (!biographicalCode) { rendered.push(paragraph); continue }
+      if (!biographicalCode) { if (requestsCode(currentQuery)) rendered.push(paragraph); continue }
       factCode = true
     }
     const refs = [...paragraph.matchAll(/\[\[fact:([a-z0-9:_-]+)\]\]/gi)]
@@ -116,7 +120,8 @@ export function groundAnswer(raw: string, locale: Locale, visitorText: string, c
     }
     rendered.push(paragraph)
   }
-  const checked = sanitizePricing(rendered.filter(Boolean).join('\n\n'), locale, visitorText, currentQuery)
+  const meaningful = rendered.filter(p => p && p !== unknown)
+  const checked = sanitizePricing((meaningful.length ? meaningful : rendered.includes(unknown) ? [unknown] : []).join('\n\n'), locale, visitorText, currentQuery)
   if (checked.filteredAmounts) corrections.push({ reason: 'unverified_currency_removed', sourceIds: [] })
   return { answer: checked.answer, corrections }
 }

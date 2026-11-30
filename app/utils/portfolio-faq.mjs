@@ -1,3 +1,5 @@
+import career from '../../data/public-career.json' with { type: 'json' }
+import { assistantLocale } from './assistant-response-policy.mjs'
 import contact from '../../data/public-contact.json' with { type: 'json' }
 
 /** @param {number} value @param {boolean} es */
@@ -17,10 +19,18 @@ export function publicPortfolioReply(input, locale) {
   if (typeof input !== 'string' || input.length > 200 || /[\n`]/.test(input)) return null
   const q = input.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase()
     .replace(/[’‘]/g, "'").replace(/^[¿¡\s]+|[?.!\s]+$/g, '')
-  const es = /\b(?:cual|cuanto|cuanta|ganaba|ganabas|pagaban|que|donde|como|tiene|quisiera|puedo|puedes|puede|pasame|dame|salario|sueldo|tarifa|telefono|celular|cobras|cobra|vives|vive|servicios|ofreces|consulta|trabajas|numero|ubicacion|contactarlo)\b/.test(q) ||
-    (!/\b(?:how|what|where|does|his|hourly|expected|salary|phone|services|contact|hiring|consultation|resume)\b/.test(q) && locale === 'es')
+  const es = assistantLocale(input, /\b(?:his|salary|hourly|phone|contact number|consultation)\b/.test(q) ? 'en' :
+    /\b(?:salario|sueldo|tarifa|telefono|celular|consulta|ganaba)\b/.test(q) ? 'es' : locale) === 'es'
   // Keep unrelated technical/cost questions on the normal model path.
   if (/\b(?:aws|ec2|lambda|database|servidor(?:es)?|model|modelo|benchmark|openai|tokens?|rent|compute|other engineer)\b/.test(q) && !/\b(?:oscar|his|your|tuya|su tarifa)\b/.test(q)) return null
+  // Only handle a direct career question here; architecture and experience questions go to the model.
+  if (/^(?:que (?:roles|puestos) busca(?: oscar)?|que tipo de (?:rol|puesto) (?:busca|prefiere)(?: oscar)?|what (?:roles|jobs) (?:is oscar looking for|does oscar want|is he targeting)|(?:is oscar|is he) (?:interested in|looking for|targeting) (?:an? )?(?:fde|forward deployed engineer)(?: role| roles)?)(?:[,:].*)?$/.test(q))
+    return es ? `La prioridad de Óscar es **${career.primaryTargetRole} (FDE)**: adaptar plataformas reutilizables y llevar soluciones a clientes. También considera roles de ${career.otherTargetRoles.join(' y ')}.`
+      : `Oscar’s first choice is **${career.primaryTargetRole} (FDE)**: adapting reusable platforms and deploying solutions with customers. He also considers ${career.otherTargetRoles.join(' and ')} roles.`
+  if (career.priorRemoteWorkWithUsTeams &&
+      /^(?:puede (?:oscar )?trabajar|ha trabajado|can (?:oscar|he) work|has (?:oscar|he) worked)\b.{0,90}\b(?:ee\.?\s*uu|estados unidos|us[- ]based|u\.?s\.? teams?|american teams?|united states)\b/.test(q))
+    return es ? `Sí. Óscar está en ${career.base.city}, Perú (${career.base.utcOffset}), y ya ha colaborado en remoto con equipos de EE. UU. La disponibilidad horaria se acuerda para cada puesto.`
+      : `Yes. Oscar is based in ${career.base.city}, ${career.base.country} (${career.base.utcOffset}) and has worked remotely with US teams. Working hours can be agreed for each role.`
   const phone = '[' + contact.phoneLabel + '](tel:' + contact.phone + ')'
   const salaryIntent = /\b(?:salari[oy]|salarial(?:es)?|salary|sueldo|compensacion|compensation)\b/.test(q)
   const prospective = /\b(?:expected|expectations?|range|esperado|expectativas?|rango|pretension)\b/.test(q)
