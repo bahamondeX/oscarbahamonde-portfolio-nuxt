@@ -7,7 +7,7 @@ const panel = ref<HTMLElement>(), launcher = ref<HTMLButtonElement>(), chat = re
 const loaded = ref(false), greeting = ref(false)
 let dismissTimer: ReturnType<typeof setTimeout> | undefined, startY = 0, previous: HTMLElement | null = null
 onMounted(() => {
-  greeting.value = localStorage.getItem('oscar-assistant-greeting') !== 'dismissed'
+  greeting.value = matchMedia('(pointer: fine)').matches && localStorage.getItem('oscar-assistant-greeting') !== 'dismissed'
   dismissTimer = setTimeout(dismissGreeting, 9000)
 })
 function dismissGreeting() { greeting.value = false; localStorage.setItem('oscar-assistant-greeting', 'dismissed'); clearTimeout(dismissTimer) }

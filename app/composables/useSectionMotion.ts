@@ -56,7 +56,7 @@ export function useSectionMotion() {
     }
   }
   onMounted(() => {
-    reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
+    reduced = matchMedia('(prefers-reduced-motion: reduce), (pointer: coarse)').matches
     hero = document.querySelector<HTMLElement>('.hero-stage')
     sectionObserver = new IntersectionObserver(entries => {
       for (const entry of entries) if (entry.isIntersecting) active.value = entry.target.id
@@ -66,13 +66,13 @@ export function useSectionMotion() {
       revealObserver = new IntersectionObserver(entries => {
         entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('revealed'); revealObserver?.unobserve(entry.target) } })
       }, { threshold: .06 })
-      document.querySelectorAll<HTMLElement>('[data-reveal]').forEach(el => {
-        if (el.getBoundingClientRect().top > innerHeight) {
+      // Read all bounds before writing classes to avoid forced layout per element.
+      const belowFold = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]')).filter(el => el.getBoundingClientRect().top > innerHeight)
+      belowFold.forEach(el => {
           el.classList.add('reveal-ready')
           const index = Array.from(el.parentElement?.children || []).indexOf(el)
           el.style.setProperty('--reveal-delay', `${Math.min(index, 4) * 45}ms`)
           revealObserver?.observe(el)
-        }
       })
       counterObserver = new IntersectionObserver(entries => entries.forEach(entry => {
         if (entry.isIntersecting) { animateCount(entry.target as HTMLElement); counterObserver?.unobserve(entry.target) }

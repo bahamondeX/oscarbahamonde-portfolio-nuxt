@@ -26,8 +26,8 @@ export default defineNuxtConfig({
   },
   colorMode: { preference: 'system', fallback: 'light', classSuffix: '', storageKey: 'portfolio-theme' },
   image: { format: ['avif', 'webp'], quality: 85, domains: ['cdn-images-1.medium.com', 'miro.medium.com'] },
-  sitemap: { sources: ['/api/__sitemap__/urls'], exclude: ['/pago', '/conectar', '/api/**'] },
-  robots: { groups: [{ userAgent: '*', allow: '/', disallow: ['/api/', '/pago', '/conectar'] }], sitemap: ['https://oscarbahamonde.com/sitemap.xml'] },
+  sitemap: { sitemaps: false, sources: ['/api/__sitemap__/urls'], exclude: ['/pago', '/conectar', '/api/**'] },
+  robots: { groups: [{ userAgent: '*', allow: '/', disallow: ['/api/', '/pago', '/conectar'] }] },
   app: { viewTransition: true, head: {
     title: 'Oscar Bahamonde — AI, Data & Cloud',
     meta: [{ name: 'theme-color', content: '#f5f6f8', media: '(prefers-color-scheme: light)' }, { name: 'theme-color', content: '#0b1118', media: '(prefers-color-scheme: dark)' }, { name: 'twitter:card', content: 'summary_large_image' }],
@@ -40,6 +40,7 @@ export default defineNuxtConfig({
   routeRules: {
     '/**': { headers: { 'Permissions-Policy': 'microphone=(self)' } },
     '/es': { isr: 3600 }, '/en': { isr: 3600 },
+    '/es/projects/**': { isr: 3600 }, '/en/projects/**': { isr: 3600 },
     '/es/blog/**': { isr: 3600 }, '/en/blog/**': { isr: 3600 },
     '/api/chat/**': { headers: { 'cache-control': 'private, no-store', 'x-content-type-options': 'nosniff' } },
     '/pago': { headers: { 'x-robots-tag': 'noindex, nofollow' } }, '/conectar': { headers: { 'x-robots-tag': 'noindex, nofollow' } },

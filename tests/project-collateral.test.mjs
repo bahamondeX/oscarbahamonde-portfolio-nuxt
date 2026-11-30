@@ -29,3 +29,21 @@ test('Voz directs readers to the public Studio rather than the private repositor
     assert.ok(pdf.includes(voz.demo))
   }
 })
+
+test('OB Auth includes a public portal, source, and bilingual brochure', () => {
+  const auth = projects.find(p => p.id === 'ob-auth')
+  assert.equal(auth.featured, true)
+  assert.equal(auth.demo, 'https://auth.oscarbahamonde.com/')
+  assert.equal(auth.repo, 'https://github.com/bahamondeX/ob-auth')
+  assert.equal(auth.brochure.es, auth.brochure.en)
+  assert.ok(readFileSync(new URL('public' + auth.image, root)).length < 60_000)
+  const pdf = readBrochure(auth.brochure.es)
+  assert.equal([...pdf.matchAll(/\/Type \/Page\b/g)].length, 2)
+  assert.equal(pdf.split(auth.demo).length - 1, 2)
+})
+
+test('Voz counts published catalog entries separately from upcoming integrations', () => {
+  const voz = projects.find(p => p.id === 'voz')
+  assert.match(voz.proof.es, /22 .*8 de Google Workspace y 14 de negocio.*6/)
+  assert.match(voz.proof.en, /22 .*8 Google Workspace and 14 business apps.*6/)
+})

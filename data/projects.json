@@ -38,7 +38,8 @@
       "es": "821.404 registros EPSS reconciliados en staging",
       "en": "821,404 EPSS records reconciled in staging"
     },
-    "coverEs": null
+    "coverEs": null,
+    "featured": true
   },
   {
     "id": "connectivity",
@@ -76,7 +77,8 @@
       "en": "/projects/connectivity/Connectivity-Copilot-EN.pdf"
     },
     "proof": null,
-    "coverEs": null
+    "coverEs": null,
+    "featured": true
   },
   {
     "id": "voz",
@@ -106,18 +108,19 @@
       "en": "Live product"
     },
     "imageAlt": {
-      "es": "Portada de Voz",
-      "en": "Voz cover art"
+      "es": "Portada de Voz Studio",
+      "en": "Voz Studio cover art"
     },
     "brochure": {
       "es": "/projects/voz/VOZ-Brochure-ES.pdf",
       "en": "/projects/voz/VOZ-Brochure-EN.pdf"
     },
     "proof": {
-      "es": "20 integraciones de negocio: 8 con lectura real verificada en laboratorio y 12 con datos de prueba. Las acciones quedan en borrador local.",
-      "en": "20 business integrations: 8 with verified live reads in the lab and 12 using test data. Actions remain local drafts."
+      "es": "22 integraciones en catálogo: 8 de Google Workspace y 14 de negocio. Otras 6 están anunciadas. La conexión depende de los permisos de cada espacio.",
+      "en": "22 catalog integrations: 8 Google Workspace and 14 business apps. 6 more are announced. Connection depends on workspace permissions."
     },
-    "coverEs": null
+    "coverEs": null,
+    "featured": true
   },
   {
     "id": "cauce",
@@ -159,7 +162,51 @@
       "en": "v0.10.0 · Public image for Linux ARM64 and AMD64. A development checkpoint, not a certified NGINX replacement."
     },
     "coverEs": "/projects/cauce/cauce-cover-es.png",
-    "dockerHub": "https://hub.docker.com/r/obahamondev/cauce/tags"
+    "dockerHub": "https://hub.docker.com/r/obahamondev/cauce/tags",
+    "featured": true
+  },
+  {
+    "id": "ob-auth",
+    "name": "OB Auth",
+    "demo": "https://auth.oscarbahamonde.com/",
+    "repo": "https://github.com/bahamondeX/ob-auth",
+    "source": "https://github.com/bahamondeX/ob-auth",
+    "image": "/projects/ob-auth/ob-auth-cover.webp",
+    "mark": "/projects/ob-auth/ob-auth-mark.svg",
+    "stack": [
+      "OAuth 2.0",
+      "PKCE",
+      "AWS Cognito",
+      "Nuxt",
+      "TypeScript"
+    ],
+    "description": {
+      "es": "Inicio de sesión único para mi ecosistema de aplicaciones. Centraliza la identidad y las sesiones; cada app conserva sus propias reglas de acceso.",
+      "en": "Single sign-on for my application ecosystem. Centralizes identity and sessions while each app keeps its own access rules."
+    },
+    "proof": {
+      "es": "Flujo de autorización con PKCE, MFA TOTP, revocación central y SDK TypeScript para Nuxt, Vue, React y Node.js.",
+      "en": "Authorization flow with PKCE, TOTP MFA, central revocation, and a TypeScript SDK for Nuxt, Vue, React, and Node.js."
+    },
+    "impact": {
+      "es": "Infraestructura de identidad",
+      "en": "Identity infrastructure"
+    },
+    "imageKind": {
+      "es": "Portal en línea",
+      "en": "Live portal"
+    },
+    "imageAlt": {
+      "es": "OB Auth: una identidad conecta varias aplicaciones",
+      "en": "OB Auth: one identity connects multiple applications"
+    },
+    "brochure": {
+      "es": "/projects/ob-auth/OB-Auth-brief.pdf",
+      "en": "/projects/ob-auth/OB-Auth-brief.pdf"
+    },
+    "coverEs": null,
+    "stars": null,
+    "featured": true
   },
   {
     "id": "quipubase",

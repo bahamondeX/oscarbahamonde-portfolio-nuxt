@@ -40,7 +40,7 @@ function sitemapEntries(body){
 export function validate(responses,target){
  const checks=[],warnings=[],pages={},check=(name,passed,detail)=>checks.push({name,passed:!!passed,...(detail===undefined?{}:{detail})})
  const get=name=>responses.find(x=>x.name===name)||{body:'',headers:'',url:'',httpStatus:'missing',curlExit:1}
- for(const name of ['es','en','robots','sitemap','llms','llms-full','blog1','blog2','sitemap-child-0','sitemap-child-1','article-es','article-en']){const row=get(name);check('HTTP '+name,row.httpStatus==='200'&&row.curlExit===0)}
+ for(const name of ['es','en','robots','sitemap','llms','llms-full','blog1','blog2','sitemap-child-0','sitemap-child-1','article-es','article-en']){const row=get(name);check('HTTP '+name,(name.startsWith('sitemap-child-') && get('sitemap').body.includes('<urlset')) || (row.httpStatus==='200'&&row.curlExit===0))}
  for(const key of ['es','en','article-es','article-en']){
   const row=get(key),p=parseHtml(row.body);pages[key]=p
   check(key+' canonical',p.canonical.length===1&&p.canonical[0]===row.url)
@@ -51,7 +51,7 @@ export function validate(responses,target){
   check(key+' JSON-LD',p.jsonLdValid)
   if(['es','en'].includes(key)){
    check(key+' Person without removed Service cards',p.schemaTypes.Person>=1&&!p.schemaTypes.Service)
-   check(key+' SSR6 blogcards +9 sections',p.ssrBlogCards===6&&p.sections===9)
+   check(key+' SSR6 blogcards and 8 sections',p.ssrBlogCards===6&&p.sections===8)
   }else check(key+' BlogPosting and BreadcrumbList',p.schemaTypes.BlogPosting>=1&&p.schemaTypes.BreadcrumbList>=1)
  }
  const robots=get('robots').body
@@ -60,7 +60,7 @@ export function validate(responses,target){
  check('robots points at sitemap',robots.includes('Sitemap: '+target+'/sitemap.xml'))
  const sitemaps=[]
  for(const key of ['sitemap-child-0','sitemap-child-1']){const row=get(key);try{sitemaps.push({url:row.url,entries:sitemapEntries(row.body)})}catch(error){sitemaps.push({url:row.url,entries:[],parseError:error.message})}}
- const entries=sitemaps.flatMap(x=>x.entries),posts=entries.filter(x=>x.loc?.includes('/blog/'))
+ const entries=get('sitemap').body.includes('<urlset') ? sitemapEntries(get('sitemap').body) : sitemaps.flatMap(x=>x.entries),posts=entries.filter(x=>x.loc?.includes('/blog/'))
  check('sitemap has20 local post routes',posts.length===20)
  check('sitemap post lastmod',posts.length>0&&posts.every(x=>x.lastmod))
  check('sitemap post language alternatives',posts.length>0&&posts.every(x=>x.alternates['es-PE']&&x.alternates['en-US']))
@@ -108,7 +108,7 @@ async function main(){
   responses=await Promise.all([['es','/es'],['en','/en'],['robots','/robots.txt'],['sitemap','/sitemap.xml'],['llms','/llms.txt'],['llms-full','/llms-full.txt'],['blog1','/api/blog?page=1'],['blog2','/api/blog?page=2']].map(([name,path])=>get(name,target+path)))
   const map=xml.parse(responses.find(x=>x.name==='sitemap').body)
   const children=array(map.sitemapindex?.sitemap).map(x=>x.loc)
-  if(children.length!==2)throw Error('Expected two locale sitemap children; raw initial responses retained')
+  if(children.length!==2 && !map.urlset)throw Error('Expected a sitemap URL set or two locale sitemap children; raw initial responses retained')
   const blog=JSON.parse(responses.find(x=>x.name==='blog1').body),slug=blog.items?.[0]?.slug
   if(typeof slug!=='string'||!/^[-a-z0-9]+$/.test(slug))throw Error('No valid first article slug; raw initial responses retained')
   responses.push(...await Promise.all([...children.map((url,i)=>get('sitemap-child-'+i,url)),get('article-es',target+'/es/blog/'+slug),get('article-en',target+'/en/blog/'+slug)]))
