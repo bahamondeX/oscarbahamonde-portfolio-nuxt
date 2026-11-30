@@ -1,10 +1,12 @@
 <script setup lang="ts">
+import publicContact from '../../data/public-contact.json'
 const props = defineProps<{ text: string }>()
 // Escape every source character before adding our own allowlisted markup. Never render raw HTML.
 function escape(text: string) { return text.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]!)) }
 function inline(text: string) {
   return escape(text).replace(/`([^`\n]+)`/g, '<code>$1</code>').replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>')
-    .replace(/\[([^\]\n]+)\]\((https:\/\/[^\s)]+)\)/g, (_all, label, href) => {
+    .replace(/\[([^\]\n]+)\]\((https:\/\/[^\s)]+|tel:\+\d+)\)/g, (_all, label, href) => {
+      if (href.startsWith('tel:')) return href === 'tel:' + publicContact.phone ? `<a href="${href}">${label}</a>` : label
       try { const url = new URL(href.replace(/&amp;/g, '&')); return `<a href="${escape(url.href)}" target="_blank" rel="noopener noreferrer">${label}</a>` } catch { return label }
     })
 }

@@ -172,8 +172,8 @@
         "icon": "/icons/docker.svg"
       },
       {
-        "name": "Linux",
-        "icon": "/icons/linux.svg"
+        "name": "Zsh",
+        "icon": "/icons/zsh.svg"
       },
       {
         "name": "GitHub",

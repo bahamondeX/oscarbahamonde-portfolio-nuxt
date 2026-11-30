@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { publicPortfolioReply } from '../utils/portfolio-faq.mjs'
 import { recorderMime, normalizeAudioMime, audioFormat } from '../../shared/audio'
 import { captchaFresh, createVerifiedSession } from '../../shared/captcha-session.mjs'
 import { Send, Paperclip, Mic, Square, X, LoaderCircle, Bot, Mail, ShieldCheck, Check, ArrowUpRight } from 'lucide-vue-next'
@@ -17,7 +18,7 @@ let disposed = false
 let captchaIssuedAt = 0
 let bearer = '', widget: string | undefined, recorder: MediaRecorder | undefined, media: MediaStream | undefined, timer: ReturnType<typeof setInterval> | undefined, greetingQueued = false, retryAfterConsent = false, deferred: (() => Promise<unknown>) | undefined, lastMessage = ''
 const acceptedTypes = 'audio/x-m4a,audio/m4a,application/pdf,image/png,image/jpeg,image/webp,application/zip,application/vnd.openxmlformats-officedocument.wordprocessingml.document,audio/webm,audio/ogg,audio/mp4'
-const suggestions = computed(() => es.value ? ['¿Qué servicios ofreces?', '¿Cuánto cuesta una landing?', 'Cuéntame sobre tu experiencia', 'Agendar una reunión'] : ['What services do you offer?', 'How much is a landing page?', 'Tell me about your experience', 'Schedule a meeting'])
+const suggestions = computed(() => es.value ? ['¿Qué servicios ofreces?', '¿Cuál es la expectativa salarial?', '¿Cuál es tu tarifa por hora?', 'Cuéntame sobre tu experiencia'] : ['What services do you offer?', 'What’s his expected salary?', 'What’s your hourly rate?', 'Tell me about your experience'])
 const fallback = () => es.value ? 'No pude completar la solicitud. Puedes intentarlo de nuevo o contactar a Oscar.' : 'I couldn’t complete that request. Try again or contact Oscar.'
 function history(source = messages.value) {
   const out: Message[] = []; let length = 0
@@ -89,6 +90,20 @@ async function ensureSession() {
 }
 async function send(action?: {id:string;approved:boolean}) {
   if(busy.value||closed.value||(!action&&!draft.value.trim()))return
+  const publicAnswer = action ? null : publicPortfolioReply(draft.value.trim(), locale.value)
+  if (publicAnswer) {
+    // Public portfolio FAQs are local content, not model calls or provider actions.
+    greetingQueued = false
+    error.value = ''
+    messages.value.push({role:'user',content:draft.value.trim()},{role:'assistant',content:publicAnswer})
+    draft.value = ''
+    persist()
+    await nextTick()
+    resize()
+    await scroll()
+    input.value?.focus()
+    return
+  }
   if(!base){error.value=fallback();return}
   busy.value=true;error.value=''
   let index=-1

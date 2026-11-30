@@ -21,7 +21,7 @@ const tools: Array<{ name: string, brand?: string, glyph?: Component, es: string
   { name: 'Visual Studio Code', brand: 'vscode', es: 'Desarrollo y depuración', en: 'Development and debugging' },
   { name: 'ChatGPT', brand: 'openai', es: 'Diseño, investigación y evaluación', en: 'Design, research, and evaluation' },
   { name: 'Codex', glyph: Terminal, es: 'Implementación y revisión de código', en: 'Implementation and code review' },
-  { name: 'Linux', brand: 'linux', es: 'Terminal, servidores y diagnóstico', en: 'Shell, servers, and troubleshooting' },
+  { name: 'Zsh', glyph: Terminal, es: 'Shell, automatización y flujos de terminal', en: 'Shell, automation, and terminal workflows' },
   { name: 'GitHub', brand: 'github', es: 'Control de versiones y colaboración', en: 'Version control and collaboration' },
   { name: 'Docker', brand: 'docker', es: 'Contenedores y entornos reproducibles', en: 'Containers and reproducible environments' },
 ]

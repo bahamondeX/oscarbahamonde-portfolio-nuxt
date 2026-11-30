@@ -2,11 +2,12 @@ import { readFile, mkdir } from 'node:fs/promises'
 import { chromium } from '@playwright/test'
 
 const cv = JSON.parse(await readFile(new URL('../docs/cv/profile.json', import.meta.url), 'utf8'))
+const publicContact = JSON.parse(await readFile(new URL('../data/public-contact.json', import.meta.url), 'utf8'))
 const destination = new URL('../public/cv/', import.meta.url)
 await mkdir(destination, { recursive: true })
 const esc = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;')
 const link = (href, label) => `<a href="${esc(href)}">${esc(label)}</a>`
-const contact = `<p>Lima, Peru · ${link('mailto:oscar.bahamonde.dev@gmail.com', 'oscar.bahamonde.dev@gmail.com')}</p><p>${link('https://oscarbahamonde.com/en', 'oscarbahamonde.com')} · ${link('https://linkedin.com/in/obahamondem', 'linkedin.com/in/obahamondem')} · ${link('https://github.com/bahamondeX', 'github.com/bahamondeX')}</p>`
+const contact = `<p>Lima, Peru · ${link('mailto:' + publicContact.email, publicContact.email)} · ${link('tel:' + publicContact.phone, publicContact.phoneLabel)}</p><p>${link('https://oscarbahamonde.com/en', 'oscarbahamonde.com')} · ${link('https://linkedin.com/in/obahamondem', 'linkedin.com/in/obahamondem')} · ${link('https://github.com/bahamondeX', 'github.com/bahamondeX')}</p>`
 const para = text => `<p>${esc(text)}</p>`
 const section = (title, body) => `<section><h2>${title}</h2>${body}</section>`
 const roles = items => items.map(item => {
