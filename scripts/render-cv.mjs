@@ -1,10 +1,14 @@
 import { readFile, mkdir, writeFile } from 'node:fs/promises'
 import { chromium } from '@playwright/test'
+import { pathToFileURL } from 'node:url'
+import { resolve, sep } from 'node:path'
 
 const cv = JSON.parse(await readFile(new URL('../docs/cv/profile.json', import.meta.url), 'utf8'))
 const publicContact = JSON.parse(await readFile(new URL('../data/public-contact.json', import.meta.url), 'utf8'))
 const portrait = 'data:image/webp;base64,' + (await import('sharp').then(({default: sharp}) => sharp(new URL('../public/images/oscar-portrait.jpg', import.meta.url).pathname).resize(288, 288, {fit:'cover', position:'attention'}).webp({quality:86}).toBuffer())).toString('base64')
-const destination = new URL('../public/cv/', import.meta.url)
+const destination = process.env.CV_OUTPUT_DIR
+  ? pathToFileURL(resolve(process.env.CV_OUTPUT_DIR) + sep)
+  : new URL('../public/cv/', import.meta.url)
 await mkdir(destination, { recursive: true })
 const esc = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;')
 const link = (href, label) => `<a href="${esc(href)}">${esc(label)}</a>`
@@ -37,6 +41,7 @@ h2{font-size:11pt;border-bottom:1px solid #778293;margin-bottom:1.5mm;padding-bo
 h3{font-size:10pt;margin-bottom:.45mm;break-after:avoid}section{margin-top:3mm}section>p+p{margin-top:.75mm}ul{padding-left:4.4mm}li{margin:.45mm 0}
 article{break-inside:avoid}.role+.role,.project+.project{margin-top:2mm}p,li{orphans:2;widows:2}
 header,.whole{break-inside:avoid}.earlier{margin-top:2.5mm}
+.ats{font-family:Helvetica,sans-serif}.ats .earlier{break-before:page}
 .pro{color:#0f172a}.pro header{display:flex;gap:5mm;align-items:center;padding:3mm 0 4mm;border-bottom:1px solid #a9c0b9}
 .pro .portrait{display:block;flex:0 0 25mm;width:25mm;height:25mm;object-fit:cover;object-position:center;border-radius:50%;border:1mm solid #d9eee6}
 .pro h1{font-size:24pt}.pro .position,.pro h2,.pro .project h3 a{color:#11664f}.pro .project h3 a{text-decoration-thickness:1px}
@@ -45,7 +50,7 @@ header,.whole{break-inside:avoid}.earlier{margin-top:2.5mm}
 <header>${pro ? `<img class="portrait" alt="" src="${portrait}">` : ''}<div><h1>${esc(cv.name)}</h1><p class="position">${esc(cv.title)}</p>${contact}</div></header>
 ${section('Professional profile', para(cv.profile))}
 ${section('Technical skills', cv.skills.map(skill).join(''))}
-${section('Professional experience', roles(cv.roles, pro) + `<article class="earlier"><h3>Earlier Customer-Facing &amp; Technical Experience</h3>${para(cv.earlier)}</article>`)}
+${section('Professional experience', roles(pro ? cv.roles : cv.roles.filter(r => !r.heading.startsWith('IN PLAIN ENGLISH | Freelance Technical Writer')), pro) + `<article class="earlier"><h3>Earlier Customer-Facing &amp; Technical Experience</h3>${para(cv.earlier)}</article>`)}
 ${section('Selected engineering projects', projects(pro))}
 <div class="whole">
 ${section('Education', cv.education.map(para).join(''))}
@@ -57,7 +62,7 @@ ${section('Community, writing &amp; recognition', para(cv.community))}
 const browser = await chromium.launch({ channel: 'chrome', headless: true })
 try {
   const page = await browser.newPage()
-  for (const style of ['Professional', 'ATS']) {
+  for (const style of process.env.CV_ONLY === 'ATS' ? ['ATS'] : ['Professional', 'ATS']) {
     const html = render(style === 'Professional')
     if (style === 'Professional' && process.env.CV_CANVA_HTML)
       await writeFile(process.env.CV_CANVA_HTML, html)

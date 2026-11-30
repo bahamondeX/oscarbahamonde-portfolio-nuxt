@@ -29,7 +29,7 @@ export function projectKnowledge(locale: Locale) {
     projects: projects.map(p => ({
       name: p.name, description: p.description[locale], impact: p.impact[locale], stack: p.stack, demo: p.demo, repo: p.repo,
     })),
-    services: services.services.map(s => ({ id: s.id, title: s[locale].title, startingPricePEN: s.from, scope: s[locale].scope, delivery: s[locale].delivery })),
+    services: services.services.map(s => ({ id: s.id, title: s[locale].title, scope: s[locale].scope, delivery: s[locale].delivery })),
     pricingConditions: services.conditions[locale],
     posts: posts.map(p => ({ title: p.title, url: p.url, language: p.language })),
     workProcess: process.steps[locale],
@@ -41,6 +41,3 @@ export const knowledgeContexts: Record<Locale, string> = {
   es: JSON.stringify(projectKnowledge('es')),
   en: JSON.stringify(projectKnowledge('en')),
 }
-export const servicePriceMapping = Object.fromEntries((['es', 'en'] as const).map(locale => [
-  locale, services.services.map(s => `${s[locale].title}: S/${s.from}`).join('; ') + (locale === 'es' ? '. Todos son precios desde.' : '. All are starting prices.') + ' ' + faqs[0]![locale].answer,
-])) as Record<Locale, string>

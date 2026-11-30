@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { projectKnowledge, knowledgeContexts, servicePriceMapping } from '../src/knowledge.js'
+import { projectKnowledge, knowledgeContexts } from '../src/knowledge.js'
 import { groundingRules, systemBlocks } from '../src/agent.js'
 import source from '../../knowledge/experience.json' with { type: 'json' }
 import catalog from '../../knowledge/services.json' with { type: 'json' }
@@ -20,7 +20,7 @@ test('conversational knowledge keeps source facts and only the requested languag
   }
 })
 
-test('closed employment cannot become current during context projection and all service floors remain exact', () => {
+test('closed employment cannot become current during context projection and service capabilities keep their scope without prices', () => {
   const data = projectKnowledge('en')
   const dynata = data.experience.find(e => e.company === 'Dynata')!
   assert.equal(dynata.end, '2026-03')
@@ -28,10 +28,15 @@ test('closed employment cannot become current during context projection and all 
   assert.equal(data.profile.currentEmployer, null)
   assert.equal(data.services.length, 9)
   for (const service of catalog.services) {
-    assert.equal(data.services.find(s => s.id === service.id)!.startingPricePEN, service.from)
-    assert.ok(servicePriceMapping.en.includes('S/' + service.from))
+    assert.deepEqual(data.services.find(s => s.id === service.id), {
+      id: service.id, title: service.en.title, scope: service.en.scope, delivery: service.en.delivery,
+    })
   }
-  for (const service of catalog.services) assert.ok(servicePriceMapping.en.includes(`${service.en.title}: S/${service.from}`))
+  for (const locale of ['es', 'en'] as const) {
+    const blocks = JSON.stringify(systemBlocks(locale, false, 'Give me a project price list'))
+    assert.doesNotMatch(blocks, /startingPricePEN|starting-price scope|S\/(?:500|1,?500|3,?500|4,?500|5,?000|1,?800|1,?200)\b/)
+    assert.match(blocks, /S\/20/)
+  }
 })
 
 test('identity, job dates and commercial grounding follow the knowledge and stay in the last uncached block', () => {

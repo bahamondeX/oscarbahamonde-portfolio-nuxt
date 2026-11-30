@@ -9,11 +9,11 @@ import projects from '../../knowledge/projects.json' with { type: 'json' }
 import type { Locale } from './knowledge.js'
 
 export type FactRecord = { id: string; type: 'service' | 'employment' | 'certification' | 'profile' | 'skills' | 'process' | 'faq' | 'project'; source: string; locale: Locale; content: Record<string, unknown> }
-// Each source unit is indivisible: a price retains its scope and a date its employer/credential.
+// Each source unit is indivisible: a capability retains its scope and a date its employer/credential.
 export function allFactRecords(locale: Locale): FactRecord[] {
   return [
     ...services.services.map(s => ({ id: `service:${s.id}`, type: 'service' as const, source: `knowledge/services.json#${s.id}`, locale,
-      content: { title: s[locale].title, startingPricePEN: s.from, currency: services.currency, scope: s[locale].scope, delivery: s[locale].delivery, conditions: services.conditions[locale] } })),
+      content: { title: s[locale].title, scope: s[locale].scope, delivery: s[locale].delivery, conditions: services.conditions[locale] } })),
     ...experience.entries.map(e => ({ id: `employment:${e.id}`, type: 'employment' as const, source: e.sources[0] || 'knowledge/experience.json', locale,
       content: { company: e.company, role: e.role[locale], start: e.start, end: e.end, employmentStatus: e.end ? 'ended' : e.current ? 'current' : 'unverified', current: e.current, location: e.location, description: e.description[locale], stack: e.stack, verification: e.verification } })),
     ...certifications.entries.map(c => ({ id: `certification:${c.id}`, type: 'certification' as const, source: c.verificationUrl || c.source, locale,

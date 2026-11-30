@@ -25,7 +25,8 @@ test('wrong role/date/company and certification claims cannot override their sou
 })
 test('forged source references and source-adjacent false claims are replaced before display', () => {
   const result = groundAnswer('[[fact:service:custom]] A fixed S/50 platform is guaranteed by Friday.\n\n[[fact:employment:invented]]', 'es', '')
-  assert.match(result.answer, /desde S\/4,500/)
+  assert.match(result.answer, /Propuesta según alcance acordado/)
+  assert.doesNotMatch(result.answer, /S\/4,500/)
   assert.doesNotMatch(result.answer, /S\/50|guaranteed|Friday|invented/)
   assert.ok(result.corrections.some(c => c.reason === 'unknown_source_reference'))
 })
@@ -79,11 +80,11 @@ test('omitted subjects, inverted employer claims and fabricated booking confirma
   assert.match(booking.answer, /webhook de pago aprobado/)
   assert.doesNotMatch(groundAnswer('The appointment is not confirmed yet. I have booked your slot for tomorrow.', 'en', '').answer, /I have booked|tomorrow/)
 })
-test('multiple services on one line keep their separate exact starting prices and scopes', () => {
+test('unsupported fixed amounts are redacted even if they were previously published', () => {
   const result = groundAnswer('Landing S/500, AI assistant S/1500, SaaS platform S/4500.', 'en', '')
-  assert.match(result.answer, /landing page — from S\/500/)
-  assert.match(result.answer, /AI assistants — from S\/1,500/)
-  assert.match(result.answer, /platform — from S\/4,500/)
+  assert.doesNotMatch(result.answer, /S\/|500|1500|4500/)
+  assert.match(result.answer, /Landing pricing to verify/)
+  assert.equal(result.corrections[0]?.reason, 'unverified_currency_removed')
 })
 
 test('ambiguous source names in ordinary technical advice do not become career claims', () => {
@@ -94,7 +95,7 @@ test('ambiguous source names in ordinary technical advice do not become career c
 })
 test('a quoted service does not authorize delivery guarantees or fictitious email receipts', () => {
   const answer = groundAnswer('Una landing: S/500, entrega garantizada en 2 días.', 'es', 'Quiero una landing').answer
-  assert.match(answer,/S\/500/)
+  assert.doesNotMatch(answer,/S\/500/)
   assert.doesNotMatch(answer,/2 días|garantizada/)
   assert.match(answer,/deben acordarse/)
   assert.doesNotMatch(groundAnswer('Ya envié el correo a Oscar.', 'es', '').answer,/Ya envié/)

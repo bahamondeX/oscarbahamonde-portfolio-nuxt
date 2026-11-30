@@ -44,3 +44,11 @@ test('natural variants keep prospective pay, historical pay and services separat
   assert.match(publicPortfolioReply('¿Cuánto cobra por una consulta de 30 minutos?', 'es'), /S\/20/)
   assert.doesNotMatch(publicPortfolioReply('What salary did Oscar earn at Dynata?', 'en'), /4,000|6,500/)
 })
+
+test('explicit project pricing questions get a scoped answer without a price list', () => {
+  for (const [query, locale] of [['¿Cuánto cuesta una landing?', 'es'], ['How much does an AI assistant cost?', 'en']]) {
+    const a = publicPortfolioReply(query, locale)
+    assert.match(a, /alcance|scope/)
+    assert.doesNotMatch(a, /S\/|US\$/)
+  }
+})

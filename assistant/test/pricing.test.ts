@@ -12,17 +12,13 @@ test('unsupported vendor currency amounts and complete ranges are replaced witho
   assert.equal(sanitizePricing('Estimate: 20–50 USD; S/1500–S/4500.', 'en', '').filteredAmounts, 2)
 })
 
-test('only the matching published service price is preserved, including headings and formatted prices', () => {
-  const text = '## Landing\nDesde S/500.\nAI assistants: S/1,500.\nSystems integration: S/3,500.\nSaaS platform: S/4,500.\nConsulta de 30 minutos: S/20.'
-  assert.equal(sanitizePricing(text, 'en', '').answer, text)
-  const wrong = sanitizePricing('SaaS platform: S/1500.\nSystems integration: S/1500.\nLambda: $1500.', 'en', '')
-  assert.equal(wrong.filteredAmounts, 3)
-  assert.doesNotMatch(wrong.answer, /1500/)
-  assert.equal(sanitizePricing('Desde S/500.', 'es', '¿Cuánto cuesta una landing?').answer, 'Desde S/500.')
-  assert.equal(sanitizePricing('Starts at S/1,500.', 'en', 'What is the starting price for a website with a content panel?').filteredAmounts, 0)
-  assert.equal(sanitizePricing('Landing S/500; AI assistant S/1500; platform S/4500.', 'en', '').filteredAmounts, 0)
-  assert.equal(sanitizePricing('Landing: S/500 al mes.', 'es', '').filteredAmounts, 1)
-  assert.equal(sanitizePricing('S/20 por consulta de 30 min.', 'es', '').filteredAmounts, 0)
+test('only the separate consultation price is allowed in PEN, never old project catalog prices', () => {
+  const quote = '## Landing\nDesde S/500.\nAI assistants: S/1,500.\nConsulta de 30 minutos: S/20.'
+  const result = sanitizePricing(quote, 'en', '')
+  assert.equal(result.filteredAmounts, 2)
+  assert.match(result.answer, /Consulta de 30 minutos: S\/20/)
+  assert.doesNotMatch(result.answer, /S\/(?:500|1,500)/)
+  assert.equal(sanitizePricing('Landing: S/20.', 'es', '¿Cuánto cuesta una consulta?').filteredAmounts, 1)
   assert.equal(sanitizePricing('El pago es S/20.', 'es', '¿Puedo confirmar mi cita antes de pagar MercadoPago?').filteredAmounts, 0)
 })
 
@@ -68,7 +64,7 @@ test('Lambda SSE and saved assistant history contain only the same sanitized ans
     history: async () => [], message: async (_: string, role: string, content: string) => { saved.push({ role, content }) },
     update: async () => {}, pendingAction: async () => { throw Error('unexpected action') },
   }
-  const chunks = ['Use Lambda for bursts.\nMonthly cost $', '0.', '20 versus $20', '–', '50 for Kubernetes.\nAI assistants start at S/', '1500.']
+  const chunks = ['Use Lambda for bursts.\nMonthly cost $', '0.', '20 versus $20', '–', '50 for Kubernetes.\nAI assistants start at S/', '1500.\n' + 'Clarify requirements and validate technical constraints. '.repeat(6)]
   const client = { send: async () => ({ stream: (async function* () {
     for (const text of chunks) yield { contentBlockDelta: { contentBlockIndex: 0, delta: { text } } }
     yield { messageStop: { stopReason: 'end_turn' } }
@@ -78,7 +74,7 @@ test('Lambda SSE and saved assistant history contain only the same sanitized ans
   }, client, undefined, store)
   const answer = emitted.join('')
   assert.match(answer, /Use Lambda for bursts/)
-  assert.match(answer, /S\/1,?500/)
+  assert.doesNotMatch(answer, /S\/1,?500/)
   assert.equal(saved.find(row => row.role === 'assistant').content, answer)
   assert.ok(emitted.length > 1)
 })

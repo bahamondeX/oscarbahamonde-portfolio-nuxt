@@ -46,6 +46,10 @@ for (const locale of ['es', 'en']) {
       await input.press('Enter')
       await expect(replies.last()).toContainText(expected!)
     }
+    await input.fill(es ? '¿Cuánto cuesta una landing?' : 'How much does a website cost?')
+    await input.press('Enter')
+    await expect(replies.last()).toContainText(es ? 'cotiza según el alcance' : 'quotes based on scope')
+    await expect(replies.last()).not.toContainText(/S\/|US\$/)
     await expect(dialog.locator('.action-card')).toHaveCount(0)
     expect(modelCalls).toEqual([])
   })

@@ -5,14 +5,14 @@ import services from '../../knowledge/services.json' with { type: 'json' }
 import experience from '../../knowledge/experience.json' with { type: 'json' }
 import certifications from '../../knowledge/certifications.json' with { type: 'json' }
 
-test('indivisible source records preserve every service price/scope and employer/credential date', () => {
+test('indivisible source records preserve every service scope without prices and employer/credential date', () => {
   for (const locale of ['es', 'en'] as const) {
     const records = allFactRecords(locale)
     assert.equal(new Set(records.map(r => r.id)).size, records.length)
     assert.ok(records.every(r => r.source && r.content && ['es', 'en'].includes(r.locale)))
     for (const s of services.services) {
       const record = records.find(r => r.id === `service:${s.id}`)!
-      assert.equal(record.content.startingPricePEN, s.from)
+      assert.equal(Object.hasOwn(record.content, 'startingPricePEN'), false)
       assert.equal(record.content.scope, s[locale].scope)
       assert.equal(record.content.conditions, services.conditions[locale])
     }

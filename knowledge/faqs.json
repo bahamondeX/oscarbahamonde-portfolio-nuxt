@@ -20,13 +20,13 @@
     }
   },
   {
-    "question": "Are starting prices final quotes?",
-    "answer": "No. The verified catalog provides reference starting prices. Final scope, integrations, timelines, third-party costs and maintenance need agreement with Oscar.",
+    "question": "How are projects quoted?",
+    "answer": "Projects are quoted by scope. Deliverables, integrations, timeline, third-party costs, and maintenance are agreed with Oscar.",
     "es": {
-      "answer": "No. El catálogo ofrece precios de referencia desde. El alcance final, integraciones, plazos, servicios externos y mantenimiento deben acordarse con Oscar."
+      "answer": "Los proyectos se cotizan por alcance. Los entregables, integraciones, plazos, costos de terceros y mantenimiento deben acordarse con Oscar."
     },
     "en": {
-      "answer": "No. The verified catalog provides reference starting prices. Final scope, integrations, timelines, third-party costs and maintenance need agreement with Oscar."
+      "answer": "Projects are quoted by scope. Deliverables, integrations, timeline, third-party costs, and maintenance are agreed with Oscar."
     }
   },
   {

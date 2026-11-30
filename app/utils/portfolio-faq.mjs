@@ -66,5 +66,9 @@ export function publicPortfolioReply(input, locale) {
     return es ? `Puedes descargar el [CV para ATS](${cvUrl}) en PDF.` : `You can download Oscar’s [ATS-friendly résumé](${cvUrl}) as a PDF.`
   if (/^(?:how much (?:does|is)|cuanto (?:cobra|cuesta))\b.{0,65}\b(?:30 minute(?:s)? consultation|30-minute consultation|consulta de 30 minutos)\b/.test(q) || /^(?:(?:que incluye|cuanto cuesta) (?:una |la )?consulta(?: de s\/20)?|what(?:'s| is) included in (?:the |a )?(?:s\/20 )?consultation|how much is (?:the |a )?(?:technical )?consultation)$/.test(q))
     return es ? 'La consulta cuesta **S/20 por 30 minutos**. Sirve para conversar sobre un problema técnico, revisar opciones y definir el siguiente paso. No incluye implementación.' : 'A **30-minute consultation is S/20**. It is for discussing a technical problem, reviewing options, and defining the next step. It does not include implementation.'
+  if (/^(?:cuanto (?:cobras?|cuesta|vale)|cual es el precio|how much (?:is|does|would)|what(?:'s| is) the price)\b.{0,100}\b(?:landing|pagina web|sitio web|website|ecommerce|tienda online|saas|mvp|chatbot|asistente de ia|ai assistant|integracion|integration|auditoria|audit)\b/.test(q))
+    return es
+      ? 'No hay un precio fijo. Óscar cotiza según el alcance, los entregables y las integraciones. ¿Qué tendría que incluir para que te sirva?'
+      : 'There’s no fixed price. Oscar quotes based on scope, deliverables, and integrations. What would it need to include to be useful to you?'
   return null
 }

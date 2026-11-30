@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import kb from '../knowledge/services.json' with { type: 'json' }
+import kb from '../../knowledge/services.json' with { type: 'json' }
 import { schemas, slotAllowed, allowedRecipient, type ToolName } from './validation.js'
 import { cfg } from './config.js'
 import { google, sendRaw, secret } from './google.js'
@@ -12,7 +12,7 @@ export const toolSpecs = Object.entries(schemas).map(([name, schema]) => ({
     name,
     description: (
       {
-        get_services: 'Read verified services, scopes and starting prices in PEN.',
+        get_services: 'Read relevant capabilities and deliverables. Project quotes require agreed scope; there are no fixed project prices.',
         check_availability:
           'Read actual freebusy. Thirty minute sessions, Lima office hours, four hour notice, buffers.',
         schedule_meeting:
@@ -69,14 +69,18 @@ export async function availability(
   }
   return { slots, timeZone: 'America/Lima', duration, bufferMinutes: cfg.buffer }
 }
+export function serviceCapabilities(category?: string, locale: 'es' | 'en' = 'es') {
+  return {
+    conditions: kb.conditions[locale],
+    services: kb.services.filter(x => !category || x.category === category)
+      .map(x => ({ id: x.id, category: x.category, ...x[locale] })),
+  }
+}
 export async function executeTool(name: ToolName, input: any, s: any, operationId?: string) {
   const args = schemas[name].parse(input) as any
   switch (name) {
     case 'get_services':
-      return {
-        ...kb,
-        services: kb.services.filter((x) => !args.category || x.category === args.category),
-      }
+      return serviceCapabilities(args.category, s.locale === 'en' ? 'en' : 'es')
     case 'check_availability':
       return availability(args)
     case 'save_lead': {
@@ -202,7 +206,8 @@ export async function executeTool(name: ToolName, input: any, s: any, operationI
   }
 }
 export function serviceEmailTemplate() {
-  const lines = kb.services.map((x) => `${x.es.title} / ${x.en.title}: desde S/${x.from}`)
+  const lines = kb.services.map((x) => `${x.es.title} / ${x.en.title}`)
+  lines.push('Cotización por alcance / Projects quoted by scope.')
   const signature = 'Enviado por el asistente de IA de Oscar / Sent by Oscar’s AI assistant.'
   return {
     subject: 'Servicios de Oscar · Services',

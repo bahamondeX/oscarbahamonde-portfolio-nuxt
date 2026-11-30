@@ -1,4 +1,4 @@
-import { allFactRecords, retrieveFacts, type FactRecord } from './retrieval.js'
+import { allFactRecords, type FactRecord } from './retrieval.js'
 import { sanitizePricing } from './pricing.js'
 import type { Locale } from './knowledge.js'
 
@@ -7,7 +7,7 @@ const date = (value: unknown, locale: Locale) => value ? new Intl.DateTimeFormat
 export type GroundingCorrection = { reason: string; sourceIds: string[] }
 export function renderFact(record: FactRecord, locale: Locale): string {
   const c: any = record.content, es = locale === 'es'
-  if (record.type === 'service') return `**${c.title} — ${es ? 'desde' : 'from'} S/${Number(c.startingPricePEN).toLocaleString('en-US')}**\n${c.scope}\n${c.delivery}\n${es ? 'Referencia inicial; el alcance y la propuesta final se acuerdan con Oscar.' : 'Starting reference; scope and the final proposal are agreed with Oscar.'}`
+  if (record.type === 'service') return `**${c.title}**\n${c.scope}\n${c.delivery}\n${es ? 'Propuesta según alcance acordado.' : 'Quoted by agreed scope.'}`
   if (record.type === 'employment') return `**${c.company} · ${c.role}**\n${date(c.start, locale)} – ${c.end ? date(c.end, locale) : c.employmentStatus === 'current' ? (es ? 'presente' : 'present') : date(null, locale)}\n${c.description || (es ? 'Descripción no verificada.' : 'Description unverified.')}`
   if (record.type === 'certification') {
     const expiry = c.expires ? new Date(`${c.expires}-01T00:00:00Z`) : null
@@ -113,20 +113,6 @@ export function groundAnswer(raw: string, locale: Locale, visitorText: string, c
     if (/(?:ya (?:envi[eé]|enviamos)|(?:email|correo).{0,25}(?:sent|enviado)|(?:I|we) (?:have )?sent)/i.test(paragraph) && !unknownOrNegated.test(paragraph)) {
       rendered.push(locale === 'es' ? 'El envío requiere tu confirmación mediante el control de correo. No tengo un comprobante de envío para afirmar que se haya enviado.' : 'Sending requires your confirmation in the email control. I do not have a delivery receipt to claim it was sent.')
       corrections.push({ reason: 'unverified_email_receipt_removed', sourceIds: [] }); continue
-    }
-    // Monetary paragraphs about published services are canonicalized as whole records,
-    // preserving both the exact starting price and its scope, not just an allowed number.
-    if (/(?:S\/\.?|PEN)\s*\d|\d\s*soles/i.test(paragraph) && !/(?:tu|your|visitor|visitante)\s+(?:presupuesto|budget)/i.test(paragraph)) {
-      let changed = false
-      const lines = paragraph.split(/\n|,\s+(?=[A-Za-z])|;\s*|\s+(?:and|y)\s+(?=[A-Za-z])/).map(line => {
-        if (!/(?:S\/\.?|PEN)\s*\d|\d\s*soles/i.test(line)) return line
-        const direct = retrieveFacts(line, locale, 1)[0] || retrieveFacts(visitorText, locale, 1)[0]
-        if (direct?.type !== 'service') return line
-        changed = true
-        corrections.push({ reason: 'service_quote_replaced_from_catalog', sourceIds: [direct.id] })
-        return put(direct)
-      })
-      if (changed) { rendered.push(lines.join('\n')); continue }
     }
     rendered.push(paragraph)
   }

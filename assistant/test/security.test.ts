@@ -91,10 +91,10 @@ test('MIME rejects header injection and escapes HTML; audit never logs PII value
   )
   assert.ok(!audit.includes('lead@example.com') && !audit.includes('Private Name'))
 })
-test('versioned catalog uses existing prices, no invented services', () => {
+test('versioned capabilities match services without fixed prices', () => {
   const source = readFileSync(new URL('../../shared/services.mjs', import.meta.url), 'utf8')
   for (const service of kb.services)
     assert.ok(
-      source.includes(`id: '${service.id}', group: '${service.category}', price: ${service.from}`),
+      source.includes(`id: '${service.id}', group: '${service.category}'`),
     )
 })

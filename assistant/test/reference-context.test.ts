@@ -47,3 +47,31 @@ test('contextual commercial guard admits only the requested verified figures', (
   assert.equal(sanitizePricing('Final project quote: US$75/h.', 'en', 'What is your hourly rate?').filteredAmounts, 1)
   assert.equal(sanitizePricing('FDE salary expectation: US$6,500 per month.', 'en', 'What is the salary?').filteredAmounts, 1)
 })
+
+test('the retired price catalog cannot re-enter via the legacy service tool', async () => {
+  const {serviceCapabilities, toolSpecs} = await import('../src/tools.js')
+  for (const locale of ['es','en'] as const) {
+    const capabilities = serviceCapabilities('web', locale)
+    assert.ok(capabilities.services.every(s=>s.category==='web'))
+    assert.doesNotMatch(JSON.stringify(capabilities), /"from"|"currency"|"startingPricePEN"|S\//)
+  }
+  assert.doesNotMatch(JSON.stringify(toolSpecs), /starting prices/)
+})
+
+test('historic catalog prices are absent from model history and the email template', async () => {
+  const {runAgent} = await import('../src/agent.js')
+  const {serviceEmailTemplate} = await import('../src/tools.js')
+  assert.doesNotMatch(serviceEmailTemplate().body, /S\//)
+  const client = { send: async (command: any) => {
+    assert.doesNotMatch(JSON.stringify(command.input.messages), /S\/4,500/)
+    assert.match(JSON.stringify(command.input.messages), /US\$2,000/)
+    return { stream: (async function* () {
+      yield { contentBlockDelta:{contentBlockIndex:0,delta:{text:'Projects are quoted by scope.'}} }
+      yield { messageStop:{stopReason:'end_turn'} }
+    })() }
+  } }
+  await runAgent({id:'test',locale:'en',tokens:0,clientHistory:[
+    {role:'user',content:'My budget is US$2,000.'},
+    {role:'assistant',content:'SaaS used to start at S/4,500.'},
+  ]},'How much would a project cost?',()=>{},client)
+})
