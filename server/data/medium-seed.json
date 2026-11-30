@@ -1,5 +1,22 @@
 [
   {
+    "id": "177810c52110",
+    "slug": "el-future-de-11-kb-que-encontramos-al-medir-cauce-contra-nginx-177810c52110",
+    "title": "El `Future` de 11 KB que encontramos al medir Cauce contra NGINX",
+    "date": "2026-11-30T04:35:08.000Z",
+    "excerpt": "Al comparar Cauce, un proxy inverso en Rust, con NGINX en ARM64, encontramos un Future de 11 KB. El artículo explica cómo lo medimos, qué cambió y por qué los resultados aplican a esa carga de prueba.",
+    "url": "https://medium.com/@obahamonde/el-future-de-11-kb-que-encontramos-al-medir-cauce-contra-nginx-177810c52110",
+    "mediumUrl": "https://medium.com/p/177810c52110",
+    "image": "https://cdn-images-1.medium.com/max/1024/1*yX8rPzun2Y04X4NwnNLq8g.png",
+    "tags": [
+      "Rust",
+      "NGINX",
+      "ARM64"
+    ],
+    "language": "es",
+    "readingMinutes": null
+  },
+  {
     "id": "5a4fecfd18c7",
     "slug": "quipubase-una-base-de-datos-semantica-inspirada-en-el-quipu-andino-5a4fecfd18c7",
     "title": "Quipubase: Una base de datos semántica inspirada en el quipu andino",
