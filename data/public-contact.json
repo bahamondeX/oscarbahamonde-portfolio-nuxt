@@ -2,6 +2,12 @@
   "phone": "+51931271761",
   "phoneLabel": "+51 931 271 761",
   "email": "oscar.bahamonde.dev@gmail.com",
-  "salaryUsdMonthly": { "min": 5000, "max": 8000 },
-  "freelanceUsdHourlyReference": 75
+  "salaryUsdMonthly": {
+    "min": 5000,
+    "max": 8000
+  },
+  "freelanceUsdHourlyReference": 75,
+  "atsPath": "/cv/Oscar_Bahamonde_ATS_2026.pdf",
+  "fdeUsdMonthlyStartingReference": 6500,
+  "globantUsdMonthlyApproxHistorical": 4000
 }

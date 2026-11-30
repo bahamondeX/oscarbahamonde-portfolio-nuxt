@@ -48,7 +48,7 @@ function openChat(service?: string) { assistant.open(service) }
       <h2 id="cv-heading">{{ t('career.heading') }}</h2>
       <div class="cv-links">
         <a class="button" href="/cv/Oscar_Bahamonde_Professional_2026.pdf" download><FileText :size="16" aria-hidden="true" /> {{ t('career.professional') }} <small>PDF</small></a>
-        <a class="button" href="/cv/Oscar_Bahamonde_ATS_2026.pdf" download><FileText :size="16" aria-hidden="true" /> {{ t('career.ats') }} <small>PDF</small></a>
+        <a class="button" :href="publicContact.atsPath" download><FileText :size="16" aria-hidden="true" /> {{ t('career.ats') }} <small>PDF</small></a>
       </div>
     </section>
     <section id="skills" data-section class="section shell"><div class="section-heading numbered-heading" data-number="03" data-reveal><div><p class="eyebrow">{{ t('skills.eyebrow') }}</p><h2>{{ t('skills.title') }}<br><span>{{ t('skills.accent') }}</span></h2></div><p>{{ t('skills.intro') }}</p></div><LazySkillsGrid hydrate-on-visible /></section>

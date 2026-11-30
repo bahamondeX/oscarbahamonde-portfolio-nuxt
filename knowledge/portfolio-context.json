@@ -1,0 +1,212 @@
+[
+  {
+    "id": "hiring",
+    "match": [
+      "forward deployed",
+      "fde",
+      "target roles",
+      "roles busca",
+      "recruiter",
+      "reclutador",
+      "remote team",
+      "equipo remoto",
+      "ee uu",
+      "us team",
+      "us based",
+      "remoto",
+      "salary expectation",
+      "expectativa salarial",
+      "salary range",
+      "salario esperado",
+      "salary history",
+      "ganaba",
+      "globant salary"
+    ],
+    "es": [
+      "FDE es la primera preferencia: trabajar con clientes, adaptar una plataforma reutilizable y guiar su adopción. Senior AI Engineer y arquitectura de soluciones también encajan.",
+      "Experiencia previa colaborando en remoto con equipos de ingeniería y producto de Estados Unidos. Aclarar horario y modalidad en cada oportunidad."
+    ],
+    "en": [
+      "FDE is the first preference: work with customers, adapt a reusable platform, and help teams adopt it. Senior AI Engineer and solutions architecture are also relevant.",
+      "Prior experience working remotely with US engineering and product teams. Confirm working hours and arrangements for each opportunity."
+    ]
+  },
+  {
+    "id": "engagement",
+    "match": [
+      "services",
+      "servicios",
+      "freelance",
+      "fixed scope",
+      "fixed price",
+      "por proyecto",
+      "por hora",
+      "hourly rate",
+      "2000",
+      "presupuesto",
+      "budget",
+      "consulta",
+      "consultation",
+      "diagnostico",
+      "discovery",
+      "implementation"
+    ],
+    "es": [
+      "Software a medida, integraciones legacy, plataformas de datos en tiempo real, automatización de procesos, agentes de IA y MVP de SaaS. Para proyectos definidos, proponer hitos y criterios de aceptación.",
+      "Consulta: conversación profesional de 30 minutos, sin revisar entornos. Diagnóstico: revisión autorizada con hallazgos escritos y hoja de ruta. Implementación: ejecución y validación de los hitos acordados.",
+      "Ante un presupuesto indicado por el visitante, plantear un diagnóstico acotado, priorizar por valor/riesgo y seleccionar un entregable verificable. El presupuesto no es una tarifa ni un alcance aceptado."
+    ],
+    "en": [
+      "Custom software, legacy integrations, real-time data platforms, workflow automation, AI agents, and SaaS MVPs. For defined projects, propose milestones and acceptance criteria.",
+      "Consultation: 30 minutes of professional advice without environment access. Diagnostic: authorized review with written findings and roadmap. Implementation: delivery and validation of agreed milestones.",
+      "For a visitor-stated budget, suggest focused discovery, prioritize by value and risk, and select a testable deliverable. A stated budget is not a quote or accepted scope."
+    ]
+  },
+  {
+    "id": "read-only",
+    "match": [
+      "crm",
+      "solo lectura",
+      "read only",
+      "permisos de escritura",
+      "write access",
+      "least privilege"
+    ],
+    "es": [
+      "Usar la API oficial y un token con permisos de lectura, operaciones de consulta permitidas explícitamente y sin herramientas de mutación. Verificar denegación de escritura y registros de acceso. La lectura aún exige controlar la exposición de datos."
+    ],
+    "en": [
+      "Use the official API and a read-only token, allowlist the required read operations, and omit mutation tools. Verify denied writes and audit access. Read-only access still needs data-exposure controls."
+    ]
+  },
+  {
+    "id": "voice-tickets",
+    "match": [
+      "voz studio",
+      "agente de voz",
+      "voice agent",
+      "ticket",
+      "tickets",
+      "helpdesk",
+      "human approval",
+      "aprobacion humana"
+    ],
+    "es": [
+      "Voz Studio dispone de más de 20 integraciones catalogadas; distinguir las probadas con proveedores reales de las que usan datos de prueba. La disponibilidad depende de credenciales y workspace.",
+      "Para tickets, revisar la API y sus permisos antes de elegir tool directa o MCP. Leer estado con mínimo privilegio; una creación o cambio queda en borrador hasta aprobación humana, con control de aislamiento y trazabilidad."
+    ],
+    "en": [
+      "Voz Studio lists more than 20 integrations; distinguish real-provider validations from fixtures. Availability depends on credentials and workspace.",
+      "For tickets, review API access before choosing a direct tool or MCP adapter. Read status with least privilege; creation or changes stay in draft pending human approval, with isolation and auditability."
+    ],
+    "source": "https://voz.oscarbahamonde.com/panel/"
+  },
+  {
+    "id": "legacy",
+    "match": [
+      "legacy",
+      "sin api",
+      "without an api",
+      "ingenieria inversa",
+      "reverse engineering"
+    ],
+    "es": [
+      "Primero revisar interfaces autorizadas: exportaciones, vistas de solo lectura, colas o interfaces de proveedor. Si no existen, documentar flujos y hacer una prueba aislada con permiso explícito y datos sintéticos. Exponer solo capacidades aprobadas mediante un adaptador; MCP es opcional y no reemplaza la interfaz subyacente."
+    ],
+    "en": [
+      "Check authorized interfaces first: exports, read-only views, queues, or vendor interfaces. If unavailable, document workflows and validate in an isolated environment with explicit permission and synthetic data. Expose approved actions through an adapter; MCP is optional and does not replace an underlying interface."
+    ]
+  },
+  {
+    "id": "rag-evaluation",
+    "match": [
+      "rag",
+      "recall k",
+      "groundedness",
+      "corpus",
+      "retrieval",
+      "recuperacion"
+    ],
+    "es": [
+      "Dataset representativo con fuentes esperadas, ambigüedades y preguntas sin evidencia. Medir recuperación (Recall@k) por separado de exactitud, fidelidad de citas y abstención. Acordar límites de calidad, latencia p95 y costo por consulta y comprobar bajo carga, con ACL y pruebas defensivas de inyección de instrucciones."
+    ],
+    "en": [
+      "Build a representative dataset with expected evidence, ambiguous queries, and unanswerable cases. Separate retrieval (Recall@k) from answer accuracy, citation faithfulness, and abstention. Set quality, p95 latency, and cost-per-query gates and verify them under load, with ACL and defensive prompt-injection tests."
+    ]
+  },
+  {
+    "id": "aws-cost",
+    "match": [
+      "audit aws",
+      "aws cost",
+      "cost explorer",
+      "costos de aws",
+      "gasto aws",
+      "optimizacion de costos",
+      "optimize aws costs",
+      "finops"
+    ],
+    "es": [
+      "Usar 90 días de Cost Explorer por cuenta, servicio y región como punto de partida. Separar base y picos; identificar ociosidad, sobredimensionamiento y costos de transferencia. Priorizar por ahorro mensual estimado, esfuerzo y riesgo, con responsables. No prometer ahorro sin línea base."
+    ],
+    "en": [
+      "Start with 90 days of Cost Explorer data grouped by account, service, and region. Separate baseline from spikes; inspect idle, oversized, and data-transfer spend. Rank by estimated monthly savings, effort, and risk, with owners. Do not promise savings without a baseline."
+    ]
+  },
+  {
+    "id": "ai-pilot",
+    "match": [
+      "piloto de ia",
+      "ai pilot",
+      "first week",
+      "primera semana",
+      "proof of concept",
+      "prueba de concepto"
+    ],
+    "es": [
+      "Semana inicial: caso acotado y línea base del proceso actual, criterio de éxito acordado, prototipo de punta a punta con usuarios y casos difíciles. Comparar calidad, tiempo y costo para ampliar, ajustar o detener. Es una propuesta, no una garantía de plazo."
+    ],
+    "en": [
+      "First week: narrow use case and baseline, agreed success criteria, and an end-to-end prototype tested with users and difficult examples. Compare quality, time, and cost to expand, iterate, or stop. This is a proposed sequence, not a delivery guarantee."
+    ]
+  },
+  {
+    "id": "cauce-benchmark",
+    "match": [
+      "cauce",
+      "nginx",
+      "colima",
+      "benchmark"
+    ],
+    "es": [
+      "Cauce 3716051 vs NGINX 1.30.8 en Colima Linux ARM64; HTTP/1.1 por TLS persistente, 4 GET concurrentes, 1 KiB, medianas de cinco pares por celda. 40 TLS: +2,9% GET/s, −22% p99, −20% CPU/GET. 100 TLS: +17% GET/s, −58% p99, −23% CPU/GET.",
+      "NGINX tuvo menor RSS total drenado en ambas; Cauce solo tuvo menor RSS anónimo a 40 TLS. Paridad completa pendiente. Los resultados corresponden a esta candidata y carga, no a todos los entornos ni a un binario de release."
+    ],
+    "en": [
+      "Cauce 3716051 vs NGINX 1.30.8 on Colima Linux ARM64; persistent HTTP/1.1 over TLS, 4 concurrent GETs, 1 KiB, medians of five pairs per cell. 40 TLS: +2.9% GET/s, −22% p99, −20% CPU/GET. 100 TLS: +17% GET/s, −58% p99, −23% CPU/GET.",
+      "NGINX retained lower total drained RSS in both; Cauce had lower anonymous RSS only at 40 TLS. Full feature parity remains unverified. The findings apply to this candidate and workload, not all environments or a release binary."
+    ],
+    "source": "https://cauce.oscarbahamonde.com/"
+  },
+  {
+    "id": "handoff",
+    "match": [
+      "codigo fuente",
+      "source code",
+      "propiedad",
+      "ownership",
+      "handoff",
+      "entrega del codigo",
+      "quien se queda",
+      "who owns",
+      "documentacion",
+      "documentation"
+    ],
+    "es": [
+      "Entrega habitual: código del proyecto en repositorio bajo control del cliente, infraestructura en sus cuentas con acceso administrativo para su equipo y documentación de arquitectura, despliegue y operación. Acordar por contrato propiedad, preexistencias y licencias de terceros."
+    ],
+    "en": [
+      "Default handoff: project source in a client-controlled repository, infrastructure in client accounts with admin access for their team, and architecture, deployment, and operations documentation. Specify ownership, pre-existing IP, and third-party licenses in the agreement."
+    ]
+  }
+]

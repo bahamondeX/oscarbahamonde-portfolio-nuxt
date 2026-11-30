@@ -5,10 +5,10 @@ import { publicPortfolioReply } from '../app/utils/portfolio-faq.mjs'
 test('direct answers separate hiring, hourly projects, and the short consultation', () => {
   assert.match(publicPortfolioReply("What's his expected salary?", 'es'), /US\$5,000–US\$8,000 per month/)
   assert.match(publicPortfolioReply('¿Cuál es la expectativa salarial?', 'en'), /US\$5\.000–US\$8\.000 al mes/)
-  assert.match(publicPortfolioReply('How much does he charge per hour?', 'en'), /US\$75\/h.*quotes by project/)
-  assert.match(publicPortfolioReply('¿Cuál es tu tarifa por hora?', 'es'), /US\$75\/h.*cotización por proyecto/)
+  assert.match(publicPortfolioReply('How much does he charge per hour?', 'en'), /US\$75\/h.*quoted by scope/)
+  assert.match(publicPortfolioReply('¿Cuál es tu tarifa por hora?', 'es'), /US\$75\/h.*cotizan por alcance/)
   assert.match(publicPortfolioReply('¿Qué incluye la consulta de S/20?', 'es'), /S\/20 por 30 minutos/)
-  assert.match(publicPortfolioReply('¿Cuánto ganaba en Globant?', 'es'), /no ha publicado su historial salarial/)
+  assert.match(publicPortfolioReply('¿Cuánto ganaba en Globant?', 'es'), /Globant.*US\$4\.000 al mes.*histórica/)
   assert.doesNotMatch(publicPortfolioReply('What exact salary did Oscar earn at every employer?', 'en'), /5,000|8,000|75/)
 })
 
@@ -32,4 +32,15 @@ test('technical, third-party, ambiguous or action questions retain the assistant
     'Qué precio tendría mi integración con HubSpot y Zendesk',
     '?',
   ]) assert.equal(publicPortfolioReply(q, 'es'), null, q)
+})
+
+test('natural variants keep prospective pay, historical pay and services separate', () => {
+  assert.match(publicPortfolioReply("What's Oscar's expected salary for an FDE role?", 'en'), /US\$6,500 per month/)
+  assert.match(publicPortfolioReply("What's Oscar's expected salary after Dynata?", 'en'), /US\$5,000–US\$8,000/)
+  assert.match(publicPortfolioReply('How much did Oscar earn at Globant?', 'en'), /US\$4,000 per month.*historical/)
+  assert.match(publicPortfolioReply("Where does he live and what's his phone number?", 'en'), /Lima, Peru.*tel:/)
+  assert.match(publicPortfolioReply('What is the salary range and hourly rate?', 'en'), /US\$5,000[\s\S]*US\$75\/h/)
+  assert.match(publicPortfolioReply('How much does a 30-minute consultation cost?', 'en'), /S\/20/)
+  assert.match(publicPortfolioReply('¿Cuánto cobra por una consulta de 30 minutos?', 'es'), /S\/20/)
+  assert.doesNotMatch(publicPortfolioReply('What salary did Oscar earn at Dynata?', 'en'), /4,000|6,500/)
 })

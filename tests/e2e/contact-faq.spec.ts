@@ -32,6 +32,20 @@ for (const locale of ['es', 'en']) {
     await expect(replies.nth(1)).toContainText(es ? 'al mes' : 'per month')
     await expect(replies.nth(2)).toContainText('US$75/h')
     await expect(replies.nth(3).locator('a[href="tel:+51931271761"]')).toHaveText('+51 931 271 761')
+    const specific = es ? [
+      ['¿Cuál es la expectativa salarial para un rol FDE?', 'US$6.500'],
+      ['¿Cuánto ganaba en Globant?', 'US$4.000'],
+      ['¿Cuánto cobra por una consulta de 30 minutos?', 'S/20'],
+    ] : [
+      ["What's Oscar's expected salary for an FDE role?", 'US$6,500'],
+      ['How much did Oscar earn at Globant?', 'US$4,000'],
+      ['How much does a 30-minute consultation cost?', 'S/20'],
+    ]
+    for (const [question, expected] of specific) {
+      await input.fill(question!)
+      await input.press('Enter')
+      await expect(replies.last()).toContainText(expected!)
+    }
     await expect(dialog.locator('.action-card')).toHaveCount(0)
     expect(modelCalls).toEqual([])
   })

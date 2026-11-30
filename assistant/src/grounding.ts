@@ -31,7 +31,7 @@ const unknownOrNegated = /(?:no (?:tengo|hay|dispongo|puedo|esta)|no consta|not 
  * This validates the factual scope of the portfolio; it is not a universal technical truth checker.
  * Model responses are buffered until this function finishes, before any delta is published.
  */
-export function groundAnswer(raw: string, locale: Locale, visitorText: string) {
+export function groundAnswer(raw: string, locale: Locale, visitorText: string, currentQuery = visitorText) {
   const records = allFactRecords(locale), byId = new Map(records.map(r => [r.id, r]))
   const corrections: GroundingCorrection[] = [], emitted = new Set<string>()
   const rendered: string[] = []
@@ -106,7 +106,7 @@ export function groundAnswer(raw: string, locale: Locale, visitorText: string) {
       const safeClauses = paragraph.split(/,\s+(?=[A-Za-z])|;|(?<=[.!?])\s+/).filter(part => !/(?:entrega|entregado|delivery|deliver|terminad|ready|guarantee|garantiz)/i.test(part))
       const quote = safeClauses.join('; ')
       if (quote) {
-        const nested = groundAnswer(quote, locale, visitorText); rendered.push(nested.answer); corrections.push(...nested.corrections)
+        const nested = groundAnswer(quote, locale, visitorText, currentQuery); rendered.push(nested.answer); corrections.push(...nested.corrections)
       }
       rendered.push(put(policy)); corrections.push({ reason: 'unverified_delivery_commitment_removed', sourceIds: [policy.id] }); continue
     }
@@ -130,7 +130,7 @@ export function groundAnswer(raw: string, locale: Locale, visitorText: string) {
     }
     rendered.push(paragraph)
   }
-  const checked = sanitizePricing(rendered.filter(Boolean).join('\n\n'), locale, visitorText)
+  const checked = sanitizePricing(rendered.filter(Boolean).join('\n\n'), locale, visitorText, currentQuery)
   if (checked.filteredAmounts) corrections.push({ reason: 'unverified_currency_removed', sourceIds: [] })
   return { answer: checked.answer, corrections }
 }

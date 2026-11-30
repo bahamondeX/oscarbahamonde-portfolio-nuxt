@@ -1,3 +1,4 @@
+import { allowedPublicUsd } from './reference-context.js'
 import type { Locale } from './knowledge.js'
 import catalog from '../../knowledge/services.json' with { type: 'json' }
 import faqs from '../../knowledge/faqs.json' with { type: 'json' }
@@ -42,7 +43,7 @@ function categoryAt(text: string, position: number) {
   return matches.sort((a, b) => a.distance - b.distance || b.length - a.length)[0]?.price
 }
 
-export function createPricingFilter(locale: Locale, visitorText: string) {
+export function createPricingFilter(locale: Locale, visitorText: string, currentQuery = visitorText) {
   const replacement = locale === 'en' ? 'pricing to verify' : 'tarifa por verificar'
   const visitorBudgets = [...visitorText.matchAll(moneyPattern)]
     .filter(m => !isRange(m[0]) && budgetBefore(visitorText.slice(0, m.index), true))
@@ -56,6 +57,9 @@ export function createPricingFilter(locale: Locale, visitorText: string) {
     const codeSpans = [...raw.matchAll(/`+[^`]*`+|https?:\/\/[^\s)]+/g)].map(m => [m.index!, m.index! + m[0].length])
     const cleaned = raw.replace(moneyPattern, (claim: string, offset: number) => {
       if (codeSpans.some(([start, end]) => offset >= start && offset < end)) return claim
+      const clause = raw.slice(0, offset).split(/;|\s+[|•]\s+/).at(-1) + claim +
+        raw.slice(offset + claim.length).split(/;|\s+[|•]\s+/)[0]
+      if (unit(claim) === 'USD' && allowedPublicUsd(claim, clause, currentQuery)) return claim
       const budgetContext = budgetBefore(raw.slice(0, offset), false)
       const knownBudget = budgetContext && visitorBudgets.includes(`${unit(claim)}:${value(claim)}`)
       const recurring = /(?:\/\s*(?:mo(?:nth)?|mes|hr?|hour|token|query)\b|per\s+(?:month|hour|token|query)|al\s+mes|mensual|por\s+(?:mes|hora|token))/i.test(raw)
@@ -86,8 +90,8 @@ export function createPricingFilter(locale: Locale, visitorText: string) {
   }
 }
 
-export function sanitizePricing(text: string, locale: Locale, visitorText: string) {
-  const filter = createPricingFilter(locale, visitorText)
+export function sanitizePricing(text: string, locale: Locale, visitorText: string, currentQuery = visitorText) {
+  const filter = createPricingFilter(locale, visitorText, currentQuery)
   const answer = filter.push(text) + filter.finish()
   return { answer, filteredAmounts: filter.filteredAmounts }
 }
