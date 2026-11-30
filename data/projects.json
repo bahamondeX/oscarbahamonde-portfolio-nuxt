@@ -80,8 +80,8 @@
   },
   {
     "id": "voz",
-    "name": "Voz",
-    "demo": "https://voz.oscarbahamonde.com",
+    "name": "Voz Studio",
+    "demo": "https://voz.oscarbahamonde.com/panel/",
     "repo": null,
     "image": "/projects/voz/voz-cover.webp",
     "mark": "/projects/voz/favicon-voz.svg",
@@ -92,8 +92,8 @@
       "AWS"
     ],
     "description": {
-      "es": "Asistentes de voz para atención a clientes y un laboratorio web de documentos editables.",
-      "en": "Voice assistants for customer service and a live lab for editable business documents."
+      "es": "Configura y prueba asistentes de voz, escucha voces de muestra y prepara documentos editables. La telefonía con Twilio y ElevenLabs se ofrece como piloto gestionado.",
+      "en": "Configure and test voice assistants, listen to voice samples, and prepare editable documents. Twilio and ElevenLabs telephony is offered as a managed pilot."
     },
     "impact": {
       "es": "IA de voz · Automatización",
@@ -113,7 +113,10 @@
       "es": "/projects/voz/VOZ-Brochure-ES.pdf",
       "en": "/projects/voz/VOZ-Brochure-EN.pdf"
     },
-    "proof": null,
+    "proof": {
+      "es": "20 integraciones de negocio: 8 con lectura real verificada en laboratorio y 12 con datos de prueba. Las acciones quedan en borrador local.",
+      "en": "20 business integrations: 8 with verified live reads in the lab and 12 using test data. Actions remain local drafts."
+    },
     "coverEs": null
   },
   {
@@ -130,8 +133,8 @@
       "Prometheus"
     ],
     "description": {
-      "es": "Proxy inverso en Rust con configuración YAML y métricas Prometheus, probado con cargas comparables.",
-      "en": "A Rust reverse proxy with YAML configuration and Prometheus metrics, tested against matched workloads."
+      "es": "Proxy inverso en Rust con YAML, HTTP/1.1, HTTP/2, HTTP/3 de entrada, TLS mutuo y proxy TCP/UDP. La cobertura depende del perfil de compilación.",
+      "en": "A Rust reverse proxy with YAML, HTTP/1.1, HTTP/2, downstream HTTP/3, mutual TLS, and TCP/UDP proxying. Coverage depends on the build profile."
     },
     "impact": {
       "es": "Infraestructura · Proyecto abierto",
@@ -152,10 +155,11 @@
       "en": "/projects/cauce/CAUCE-brief.pdf"
     },
     "proof": {
-      "es": "Candidato histórico: 13 % menos CPU por solicitud exitosa a 1.000 req/s",
-      "en": "Historical candidate: 13% lower CPU per successful request at 1,000 req/s"
+      "es": "v0.10.0 · Imagen pública para Linux ARM64 y AMD64. Checkpoint de desarrollo, no reemplazo de NGINX certificado.",
+      "en": "v0.10.0 · Public image for Linux ARM64 and AMD64. A development checkpoint, not a certified NGINX replacement."
     },
-    "coverEs": "/projects/cauce/cauce-cover-es.png"
+    "coverEs": "/projects/cauce/cauce-cover-es.png",
+    "dockerHub": "https://hub.docker.com/r/obahamondev/cauce/tags"
   },
   {
     "id": "quipubase",

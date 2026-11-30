@@ -23,6 +23,7 @@ const additional = projects.slice(4)
           <div class="project-links">
             <a v-if="project.demo" :href="project.demo" target="_blank" rel="noopener noreferrer">{{ lang === 'es' ? 'Abrir proyecto' : 'Open project' }} <ArrowUpRight :size="14" aria-hidden="true" /></a>
             <a v-if="project.repo" :href="project.repo" target="_blank" rel="noopener noreferrer"><Github :size="15" aria-hidden="true" /> GitHub</a>
+            <a v-if="'dockerHub' in project && project.dockerHub" :href="project.dockerHub" target="_blank" rel="noopener noreferrer">Docker Hub <ArrowUpRight :size="14" aria-hidden="true" /></a>
             <a v-if="project.brochure" :href="project.brochure[lang]" target="_blank" rel="noopener noreferrer" :aria-label="`${project.name} · ${lang === 'es' ? 'Brochure en español' : 'English brochure'} (PDF)`"><BookOpen :size="15" aria-hidden="true" /> Brochure <span class="file-type">PDF</span></a>
           </div>
         </div>
