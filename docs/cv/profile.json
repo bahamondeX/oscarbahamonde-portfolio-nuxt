@@ -1,12 +1,12 @@
 {
   "name": "Oscar Martin Bahamonde Muñoz",
   "title": "AI Engineer | Forward Deployed Engineer",
-  "profile": "Engineer with 10+ years across software, data platforms, cloud operations and customer-facing technical work. I build RAG and agent workflows, integrate them with existing systems, and bring them into production with observability and operational controls. My background in presales and consulting helps me translate stakeholder needs into a scoped solution and measurable acceptance criteria.",
+  "profile": "Engineer with 10+ years across software, data platforms, cloud operations, and customer-facing delivery. I translate stakeholder needs into measurable acceptance criteria, then build and operate AI systems with enterprise integrations, evaluation, and observability. My presales and consulting background helps teams turn a prototype into a repeatable solution customers can adopt.",
   "skills": [
-    "Applied AI: RAG, LLM APIs, embeddings, vector search, tool calling, MCP, evaluation, PostgreSQL/pgvector, Milvus and FAISS.",
-    "Backend and data: Python, FastAPI, SQL, PySpark, ETL/ELT, RabbitMQ, TypeScript, Vue/Nuxt, S3, Glue, Athena and DynamoDB.",
-    "Cloud and delivery: AWS (Bedrock, SageMaker, Lambda, EKS, CDK, Cognito), GCP, Kubernetes, Docker, Terraform, GitOps, OpenTelemetry and OAuth 2.0.",
-    "Languages: Spanish (native), English (working proficiency)."
+    "Applied AI & Agents: RAG, agentic workflows, LangGraph, tool calling, MCP (Model Context Protocol), OpenAI, Anthropic and Amazon Bedrock APIs, embeddings, vector search, evaluation (Recall@K, LLM-as-a-Judge), PostgreSQL/pgvector, Milvus, FAISS.",
+    "Backend, Systems & Data: Python, FastAPI, Pydantic, Rust, Tokio, TypeScript, Vue/Nuxt, SQL, PySpark, ETL/ELT, RabbitMQ, Apache Iceberg, S3, Glue, Athena, DynamoDB, Redshift.",
+    "Cloud, Infrastructure & Observability: AWS (Bedrock, SageMaker, Lambda, EKS, Karpenter, CDK, Cognito), GCP, Kubernetes, Docker, Docker Compose, Terraform, Ansible, CI/CD, GitOps, OpenTelemetry, OAuth 2.0.",
+    "Languages: Spanish (Native), English (Full Professional Proficiency)."
   ],
   "roles": [
     {
@@ -27,16 +27,16 @@
       ]
     },
     {
+      "heading": "IN PLAIN ENGLISH | Freelance Technical Writer (Part-time) | Jun 2023 - Nov 2024",
+      "bullets": [
+        "Published technical articles covering Python, AI and JavaScript for the international developer community."
+      ]
+    },
+    {
       "heading": "PRONTI AI | Backend Engineer | Jan 2023 - Mar 2023",
       "bullets": [
         "Migrated an AI virtual try-on platform from Flask to FastAPI, integrating PostgreSQL and Milvus vector database services.",
         "Designed RabbitMQ / Firebase Realtime Database async pipelines for parallel AI image generation; deployed containerized services on GCP Kubernetes and Cloud Functions."
-      ]
-    },
-    {
-      "heading": "IN PLAIN ENGLISH | Freelance Technical Writer (Part-time) | Jun 2023 - Nov 2024",
-      "bullets": [
-        "Published technical articles covering Python, AI and JavaScript for the international developer community."
       ]
     },
     {
@@ -64,7 +64,7 @@
       "name": "Voz Studio",
       "label": "Voice AI and business workflow integration",
       "href": "https://oscarbahamonde.com/en/projects/voz",
-      "body": "Built a multi-tenant voice agent platform around ElevenLabs, Twilio, Nuxt and FastAPI. The catalog contains 22 integrations; live access depends on workspace permissions. The platform separates reads from actions requiring approval."
+      "body": "Built a multi-tenant voice agent platform with ElevenLabs, Twilio, Nuxt and FastAPI. Designed a catalog of 22 enterprise integrations with workspace-level access controls and human approval gates that separate reads from state-changing actions."
     },
     {
       "name": "Aegis AI",
@@ -89,6 +89,6 @@
     "Pontificia Universidad Católica del Perú (PUCP) | Telecommunications Engineering | 2007 - 2013",
     "INICTEL-UNI | Postgraduate Diploma in ICT Project Management (PMI approach) | 2018"
   ],
-  "certifications": "Cisco Ethical Hacker, Python Essentials 1 & 2 (2025); Talently Hadoop and Scikit-learn (2024); CertiProf Business Intelligence Foundation (2023); AWS Solutions Architect Associate (listed 2021); Microsoft AZ-900 Azure Fundamentals (2021); IBM Principles of Reactive Architecture (2021); Fortinet Network Security Associate (2020); PeopleCert ITIL Foundation (2019).",
+  "certifications": "AWS Certified Solutions Architect – Associate (listed 2021); Cisco Ethical Hacker (2025); IBM Principles of Reactive Architecture (2021); Fortinet Network Security Associate (2020).",
   "community": "Open-source contributor: Aiolibs issue triage and Comunidad IoT Perú. Technical writing for In Plain English. AWS User Group Perú speaker (2023); winner of an AWS-sponsored hackathon in Peru with 50+ teams."
 }
