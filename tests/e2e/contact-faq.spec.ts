@@ -13,6 +13,7 @@ for (const locale of ['es', 'en']) {
     await expect(page.locator('.tools-panel')).toContainText('Zsh')
     await expect(page.locator('.tools-panel')).not.toContainText('Linux')
 
+    await page.locator('.assistant-launcher').waitFor({ state: 'attached' })
     const modelCalls: string[] = []
     await page.route('**/messages', route => { modelCalls.push(route.request().url()); return route.abort() })
     await page.locator('.assistant-launcher:visible, .header-chat:visible').click()
