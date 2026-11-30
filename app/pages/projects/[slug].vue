@@ -42,6 +42,7 @@ useSeoMeta({
     <h2>{{ lang === 'es' ? 'Tecnologías' : 'Technologies' }}</h2>
     <ul class="stack"><li v-for="item in card.stack" :key="item">{{ item }}</li></ul>
   </main>
+  <CauceCase v-if="card.id === 'cauce'" />
   <SiteFooter />
 </template>
 

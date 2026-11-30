@@ -18,15 +18,15 @@ async function fitsViewport(page: Page) {
 
 for (const locale of ['es', 'en']) {
   for (const theme of ['light', 'dark']) {
-    test(`${locale}/${theme}: nine sections, metadata, visible content, no overflow or browser errors`, async ({ page }, info) => {
+    test(`${locale}/${theme}: section navigation and Cauce benchmark, metadata, visible content, no overflow or browser errors`, async ({ page }, info) => {
       const errors: string[] = []
       page.on('pageerror', error => errors.push(error.message))
       page.on('console', message => { if (message.type() === 'error') errors.push(message.text()) })
       await page.addInitScript(value => localStorage.setItem('portfolio-theme', value), theme)
       await page.goto(`/${locale}`)
       await expect(page.locator('html')).toHaveClass(new RegExp(theme))
-      await expect(page.locator('section[data-section]')).toHaveCount(9)
-      await expect(page.locator('.dock-link')).toHaveCount(9)
+      await expect(page.locator('section[data-section]')).toHaveCount(8)
+      await expect(page.locator('.dock-link')).toHaveCount(8)
       await expect(page.locator('h1')).toBeVisible()
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://oscarbahamonde.com/${locale}`)
       await expect(page.locator('link[rel="alternate"][hreflang="es"]')).toHaveAttribute('href', 'https://oscarbahamonde.com/es')
@@ -35,9 +35,9 @@ for (const locale of ['es', 'en']) {
       await expect(page.locator('.header-socials a')).toHaveCount(5)
       await fitsViewport(page)
       await page.screenshot({ path: info.outputPath(`${locale}-${theme}-hero.png`) })
-      await page.locator('.dock-services').click()
-      await expect(page.locator('.dock-services')).toHaveAttribute('aria-current', 'location')
-      await expect(page.locator('#services')).toContainText('500')
+      await page.locator('.atlas-actions a[href="#cauce-case"]').click()
+      await expect(page).toHaveURL(/#cauce-case$/)
+      await expect(page.locator('#cauce-case table')).toContainText('NGINX')
       await fitsViewport(page)
       expect(errors).toEqual([])
     })
@@ -46,6 +46,7 @@ for (const locale of ['es', 'en']) {
 
 test('language changes without a reload and theme preference survives reload', async ({ page }) => {
   await page.goto('/es')
+  await page.waitForSelector('.assistant-launcher', { state: 'attached' }) // ClientOnly has hydrated.
   await page.evaluate(() => { (window as any).__e2eNavigationMarker = 'retained' })
   await page.locator('.language-button').click()
   await expect(page).toHaveURL(/\/en(?:$|#)/)
@@ -83,7 +84,7 @@ test('keyboard booking keeps 30 minute S/20 flow and explains occupied slot', as
 
 test('assistant opens separately, accepts draft before consent, restores focus and draft', async ({ page }) => {
   await page.goto('/es')
-  const launcher = page.locator('.assistant-launcher')
+  const launcher = page.locator('.assistant-launcher:visible, .header-chat:visible')
   const dialog = page.getByRole('dialog', { name: 'Asistente de Oscar' })
   await launcher.click()
   await expect(launcher).toHaveAttribute('aria-expanded', 'true')

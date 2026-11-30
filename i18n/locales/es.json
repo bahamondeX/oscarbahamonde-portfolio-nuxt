@@ -235,5 +235,25 @@
     "retention": "Las conversaciones, datos de contacto, archivos y audios guardados se conservan durante 90 días. Puedes solicitar su eliminación desde el chat mientras mantengas la sesión, o pedir acceso o eliminación escribiendo a oscar.bahamonde.dev{'@'}gmail.com. La eliminación automática puede tardar en completarse. Los correos ya entregados a Oscar se eliminan por separado cuando lo solicites.",
     "booking": "Las reservas se procesan por Google Calendar y MercadoPago con sus políticas de privacidad. Los datos de tarjeta se introducen en MercadoPago.",
     "cookies": "El navegador conserva tus preferencias de idioma y tema, el estado del saludo y la sesión del chat. La conversación anónima permanece en el almacenamiento de esa pestaña; puedes borrarla desde el chat. La reserva utiliza además una cookie necesaria para verificar el pago. Turnstile realiza una comprobación antiabuso al abrir el asistente."
+  },
+  "map": {
+    "title": "Mapa del ecosistema",
+    "role": "Ingeniería de IA e infraestructura",
+    "intro": "Construyo sistemas de voz, observabilidad y redes. Mi trabajo empieza donde una idea tiene que responder bajo carga.",
+    "case": "Ver caso Cauce"
+  },
+  "bench": {
+    "kicker": "Cuaderno de ingeniería / Rendimiento",
+    "problem": "¿Cuánta CPU cuesta un GET por una conexión TLS ya abierta? En Cauce, una tarea de conexión en Rust retenía 11.072 bytes.",
+    "decision": "Sacamos el parseo del Future y la tarea quedó en 2.528 bytes. Conservamos la revisión anterior: a 100 TLS tenía mayor caudal y menor p99 que la candidata.",
+    "metric": "CPU por GET · µs",
+    "cpu40": "16,64",
+    "nginx40": "20,68",
+    "cpu100": "16,93",
+    "nginx100": "22,08",
+    "method": "Linux ARM64 en Colima · 40 o 100 conexiones TLS persistentes · cuatro GET en vuelo en total · cuerpo de 1 KiB. Medianas de cinco pares por carga, con 2 s de calentamiento y 6 s de medición. Cauce 3716051 y NGINX 1.30.8.",
+    "releaseLabel": "Release v0.10.0",
+    "release": "Imagen pública para Linux ARM64 y AMD64. La candidata del benchmark quedó en el laboratorio.",
+    "sources": "Fuentes del caso"
   }
 }

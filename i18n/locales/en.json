@@ -235,5 +235,25 @@
     "retention": "Saved conversations, contact details, files and audio are retained for 90 days. You can request their deletion from the chat while you still have the session, or request access or deletion by emailing oscar.bahamonde.dev{'@'}gmail.com. Automatic deletion may take time to complete. Emails already delivered to Oscar are removed separately when you request it.",
     "booking": "Reservations are processed through Google Calendar and MercadoPago under their privacy policies. Card details are entered on MercadoPago.",
     "cookies": "Your browser stores language and theme preferences, the greeting state and your chat session. The anonymous conversation stays in that tab’s storage and can be deleted from the chat. Booking also uses a cookie required to verify payment. Turnstile runs an abuse check when you open the assistant."
+  },
+  "map": {
+    "title": "Ecosystem map",
+    "role": "AI & infrastructure engineering",
+    "intro": "I build voice, observability and networking systems. My work starts where an idea has to hold up under load.",
+    "case": "Read the Cauce case"
+  },
+  "bench": {
+    "kicker": "Engineering notes / Performance",
+    "problem": "How much CPU does a GET cost on an open TLS connection? In Cauce, a Rust connection task held 11,072 bytes.",
+    "decision": "Moving parsing out of the Future shrank the task to 2,528 bytes. We kept the previous revision. At 100 TLS it delivered higher throughput and lower p99 than the candidate.",
+    "metric": "CPU per GET · µs",
+    "cpu40": "16.64",
+    "nginx40": "20.68",
+    "cpu100": "16.93",
+    "nginx100": "22.08",
+    "method": "Colima Linux ARM64 · 40 or 100 persistent TLS connections · four GETs in flight overall · 1 KiB body. Medians of five pairs per load, with 2 s warm-up and 6 s measured. Cauce 3716051 and NGINX 1.30.8.",
+    "releaseLabel": "Release v0.10.0",
+    "release": "Public image for Linux ARM64 and AMD64. The benchmark candidate stayed in the lab.",
+    "sources": "Case sources"
   }
 }

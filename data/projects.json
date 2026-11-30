@@ -13,8 +13,8 @@
       "Nuxt"
     ],
     "description": {
-      "es": "Inteligencia de vulnerabilidades con evidencia trazable, grafo y globo de observaciones históricas.",
-      "en": "Vulnerability intelligence with traceable evidence, a relationship graph, and a globe of historical observations."
+      "es": "¿Qué evidencia respalda una alerta? Aegis relaciona observaciones históricas con las fuentes que las sustentan.",
+      "en": "What evidence supports an alert? Aegis connects historical observations to their sources."
     },
     "impact": {
       "es": "Ciberseguridad · Lakehouse",
@@ -55,8 +55,8 @@
       "Nuxt"
     ],
     "description": {
-      "es": "Observabilidad web para dominios verificados: sondas distribuidas, métricas de navegador y análisis asistido.",
-      "en": "Web observability for verified domains: distributed probes, browser metrics, and assisted analysis."
+      "es": "Cuando un sitio se ralentiza, compara lo que ven las sondas y lo que tarda el navegador en dibujarlo.",
+      "en": "When a site slows down, compare what distributed probes see with how long the browser takes to render it."
     },
     "impact": {
       "es": "Observabilidad · Diagnóstico web",
@@ -76,7 +76,10 @@
       "es": "/projects/connectivity/Connectivity-Copilot-ES.pdf",
       "en": "/projects/connectivity/Connectivity-Copilot-EN.pdf"
     },
-    "proof": null,
+    "proof": {
+      "es": "El diagnóstico reúne sondas distribuidas y mediciones Lighthouse de dominios verificados.",
+      "en": "Diagnostics bring together distributed probes and Lighthouse measurements for verified domains."
+    },
     "coverEs": null,
     "featured": true
   },
@@ -116,8 +119,8 @@
       "en": "/projects/voz/VOZ-Brochure-EN.pdf"
     },
     "proof": {
-      "es": "22 integraciones en catálogo: 8 de Google Workspace y 14 de negocio. Otras 6 están anunciadas. La conexión depende de los permisos de cada espacio.",
-      "en": "22 catalog integrations: 8 Google Workspace and 14 business apps. 6 more are announced. Connection depends on workspace permissions."
+      "es": "22 integraciones en catálogo: 8 de Google Workspace y 14 de negocio. Otras 6 están anunciadas. La conexión depende de los permisos de cada espacio. En laboratorio, Studio autenticado validó 22 lecturas de extremo a extremo. En Shopify, por ejemplo, consultó un pedido de prueba y dejó la devolución en borrador.",
+      "en": "22 catalog integrations: 8 Google Workspace and 14 business apps. 6 more are announced. Connection depends on workspace permissions. In the lab, authenticated Studio validated 22 end-to-end reads. In Shopify, for example, it read a test order and kept the refund as a draft."
     },
     "coverEs": null,
     "featured": true
@@ -136,8 +139,8 @@
       "Prometheus"
     ],
     "description": {
-      "es": "Proxy inverso en Rust con YAML, HTTP/1.1, HTTP/2, HTTP/3 de entrada, TLS mutuo y proxy TCP/UDP. La cobertura depende del perfil de compilación.",
-      "en": "A Rust reverse proxy with YAML, HTTP/1.1, HTTP/2, downstream HTTP/3, mutual TLS, and TCP/UDP proxying. Coverage depends on the build profile."
+      "es": "Para aislar el coste de un GET sobre TLS, medimos el camino HTTP/1.1 de este proxy inverso en Rust.",
+      "en": "To isolate the cost of a GET over TLS, we measured the HTTP/1.1 path through this Rust reverse proxy."
     },
     "impact": {
       "es": "Infraestructura · Proyecto abierto",
@@ -242,7 +245,10 @@
     "verifiedAt": "2026-11-14",
     "mark": null,
     "brochure": null,
-    "proof": null,
+    "proof": {
+      "es": "Implementación en RocksDB con búsqueda vectorial y pub/sub.",
+      "en": "RocksDB implementation with vector search and pub/sub."
+    },
     "coverEs": null
   },
   {
@@ -279,7 +285,10 @@
     "verifiedAt": "2026-11-14",
     "mark": null,
     "brochure": null,
-    "proof": null,
+    "proof": {
+      "es": "Modelos Pydantic, rutas aiohttp y persistencia en FaunaDB.",
+      "en": "Pydantic models, aiohttp routes and FaunaDB persistence."
+    },
     "coverEs": null
   }
 ]
