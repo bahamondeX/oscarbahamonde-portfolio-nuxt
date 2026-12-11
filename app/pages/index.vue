@@ -45,7 +45,7 @@ function openChat(service?: string) { assistant.open(service) }
     </section>
     <section id="experience" data-section class="section section-tint"><div class="shell"><div class="section-heading numbered-heading" data-number="02" data-reveal><div><p class="eyebrow">{{ t('experience.eyebrow') }}</p><h2>{{ t('experience.title') }}<br><span>{{ t('experience.accent') }}</span></h2></div><p>{{ t('experience.intro') }}</p></div><LazyExperienceTimeline hydrate-on-visible /><a class="text-link" href="https://linkedin.com/in/obahamondem/">{{ t('experience.more') }}<ArrowUpRight :size="17" /></a></div></section>
     <section id="cv" class="shell career-cv" aria-labelledby="cv-heading">
-      <h2 id="cv-heading">{{ t('career.heading') }}</h2>
+      <div class="cv-copy"><h2 id="cv-heading">{{ t('career.heading') }}</h2><p>{{ t('career.cvIntro') }}</p></div>
       <div class="cv-links">
         <a class="button" href="/cv/Oscar_Bahamonde_Professional_2026.pdf" download><FileText :size="16" aria-hidden="true" /> {{ t('career.professional') }} <small>PDF</small></a>
         <a class="button" :href="publicContact.atsPath" download><FileText :size="16" aria-hidden="true" /> {{ t('career.ats') }} <small>PDF</small></a>
@@ -72,7 +72,7 @@ function openChat(service?: string) { assistant.open(service) }
 .career-proof strong{font-size:clamp(1rem,2.5vw,1.5rem);color:var(--accent)}
 .career-proof span,.career-video-copy>p:not(.eyebrow){color:var(--muted);font-size:.92rem}
 .career-cv{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;border-block-end:1px solid var(--border);padding-block:1.5rem}
-.career-cv h2{font-size:1.4rem;margin:0}.cv-links{display:flex;gap:.65rem;flex-wrap:wrap}.cv-links a{min-height:44px}.cv-links small{color:var(--muted)}
+.career-cv h2{font-size:1.4rem;margin:0}.cv-copy p{margin:.3rem 0 0;color:var(--muted);font-size:.9rem}.cv-links{display:flex;gap:.65rem;flex-wrap:wrap}.cv-links a{min-height:44px}.cv-links small{color:var(--muted)}
 .career-video{position:relative;display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:clamp(.75rem,3vw,2rem);align-items:center;border:1px solid var(--border);border-radius:.7rem;overflow:hidden;margin-bottom:2rem;background:var(--surface)}
 .career-thumbnail{position:relative;align-self:stretch;aspect-ratio:16/9;background:#111827}
 .career-thumbnail img{display:block;width:100%;height:100%;object-fit:cover}.career-thumbnail span{display:grid;place-items:center;position:absolute;inset:auto auto 12px 12px;width:46px;height:46px;background:#111827;color:#fff;border-radius:50%}

@@ -262,6 +262,7 @@
   "career": {
     "cv": "View résumé",
     "heading": "Résumé downloads",
+    "cvIntro": "Use the professional résumé to share directly, or the ATS version for online applications.",
     "professional": "Professional résumé",
     "ats": "ATS-friendly résumé",
     "email": "Email me",

@@ -262,6 +262,7 @@
   "career": {
     "cv": "Ver CV",
     "heading": "CV en inglés",
+    "cvIntro": "Elige el CV profesional para compartir o la versión ATS para portales de empleo.",
     "professional": "CV profesional",
     "ats": "CV para ATS",
     "email": "Conversemos por correo",

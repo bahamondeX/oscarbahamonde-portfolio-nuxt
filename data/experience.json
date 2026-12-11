@@ -1,5 +1,37 @@
 [
   {
+    "id": "voz-studio",
+    "company": "Voz Studio",
+    "logo": null,
+    "logoTone": null,
+    "logoBackground": null,
+    "role": {
+      "es": "Fundador técnico independiente",
+      "en": "Independent Technical Founder"
+    },
+    "start": "2026-04",
+    "end": null,
+    "current": true,
+    "location": "",
+    "description": {
+      "es": "Desarrollo Voz Studio, una plataforma de agentes de voz para flujos de negocio. Implementé conectores para Google Calendar, Slack, Notion, HubSpot, Zendesk, Shopify y ManageEngine ServiceDesk Plus, con OAuth 2.0, permisos por espacio de trabajo y aprobación antes de modificar sistemas externos. Uso ElevenLabs para voz y Twilio para telefonía. También participo en Y Combinator Co-Founder Matching para conocer posibles cofundadores.",
+      "en": "I’m building Voz Studio, a voice AI platform for business workflows. I built connectors for Google Calendar, Slack, Notion, HubSpot, Zendesk, Shopify, and ManageEngine ServiceDesk Plus, with OAuth 2.0, workspace-level permissions, and approval before agents make changes in external systems. I use ElevenLabs for voice and Twilio for telephony. I also use Y Combinator Co-Founder Matching to meet potential co-founders."
+    },
+    "stack": [
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "Nuxt",
+      "ElevenLabs",
+      "Twilio",
+      "OAuth 2.0"
+    ],
+    "sources": [
+      "https://oscarbahamonde.com/en/projects/voz"
+    ],
+    "verification": "owner-confirmed"
+  },
+  {
     "id": "dynata",
     "company": "Dynata",
     "logo": "/logos/dynata.png",
